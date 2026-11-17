@@ -15,7 +15,7 @@
 | 開發與建置 | WXT | 處理 extension 入口與建置配置。 |
 | 測試 | Vitest | 用於核心配對、價格解析及必要的流程測試。 |
 
-以上組合已由使用者確認。實際版本與小型工具配置在建立專案時依相容性決定；重大替換仍需討論。使用者曾有半完成的 v0，但尚未將該版本作為本專案的技術依據。
+以上組合已由使用者確認。實際版本與小型工具配置依相容性決定；重大替換仍需討論。Phase 1 已使用使用者指定的 conda `ai` env，由 conda 提供 Node.js 24／npm、npm 管理專案內的 JS 套件；版本及檢查結果見 [feature validation](./2026-10-12-extension-foundation/validation.md)，開發指令見 [README](../README.md)。使用者曾有半完成的 v0，但尚未將該版本作為本專案的技術依據。
 
 選型參考：[WXT React 支援文件](https://wxt.dev/guide/essentials/frontend-frameworks.html)、[WXT 測試支援文件](https://wxt.dev/guide/essentials/unit-testing.html)。這些連結是 foundation 已記錄的依據；建置時仍需確認實際版本相容性。
 

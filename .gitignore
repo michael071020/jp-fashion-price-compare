@@ -1,2 +1,12 @@
 # Local Obsidian workspace settings
 .obsidian/
+
+# Dependencies and generated extension files
+node_modules/
+.wxt/
+.output/
+coverage/
+
+# Local machine files
+.DS_Store
+*.log

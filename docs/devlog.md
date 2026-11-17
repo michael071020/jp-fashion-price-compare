@@ -4,6 +4,62 @@
 
 本文件於 2026-10-11 建立。標示「補記」的項目依既有文件記載與已確認對話整理，涵蓋可確認的初期成果；未以未確認資訊重建完整歷程。建立時 repo 尚無 commit，未有可引用的 commit／PR，也尚未發布版本。
 
+## 2026-11-17 — Phase 1 本地 Commit 交付
+
+- 完成事項：依使用者「commit 變更」指示，整理 Phase 1 程式、lockfile、規格、驗收與專案文件，以及既有且已確認的 AGENTS.md 文件規範變更，隨本筆紀錄提交至 `codex/extension-foundation`；同步目前交付狀態。
+- 重要發現／決策與理由：本次授權為本地 commit；保留功能分支，不進行 push 或合併。提交訊息為 `feat: initialize Chrome extension foundation`，本筆紀錄與成果同屬該 commit。
+- 驗證結果與限制：沿用已通過的自動、Chrome 及使用者驗收，本次檢查提交範圍、格式、本地文件連結與 lockfile 宣告，沒有重跑功能測試。Dependencies、WXT／建置產物及 Obsidian 設定由 .gitignore 排除；尚未發布。
+- 下一步／待確認事項：依使用者後續指示處理 push／PR／合併，再推進 Phase 2。
+- 相關文件：[validation](../specs/2026-10-12-extension-foundation/validation.md)、[plan](../specs/2026-10-12-extension-foundation/plan.md)、[roadmap](../specs/roadmap.md)、[CHANGELOG](../CHANGELOG.md)。
+
+## 2026-11-06 — Phase 1 開發更新驗收與文件收尾
+
+- 完成事項：使用者確認最後的開發更新測試已完成；核對 App.tsx 已還原為原始說明，將 Phase 1 記為實作與驗收完成，同步 requirements／plan／validation、roadmap、README、工作流程現況及 changelog。
+- 重要發現／決策與理由：最後測試依使用者回報記為通過，不重複要求測試。是否需手動重新載入未細述，不推定為全程即時同步；這項細節不影響可見更新的驗收結果。沿用既有自動及 production 操作結果，沒有新增套件或修改程式。
+- 驗證結果與限制：本階段功能驗收項目均通過；本次只核對原始碼與收尾文件，沒有重跑建置或瀏覽器測試。核心測試配置已建立，但本階段沒有測試案例，不將零案例當成測試通過。變更尚未提交／合併，也尚未發布；AGENTS.md 既有修改保持原狀。
+- 下一步／待確認事項：確認 Git 提交／合併方式並完成 Phase 1 交付；之後進行 Phase 2「台灣商品資訊」規格討論。
+- 相關文件：[validation](../specs/2026-10-12-extension-foundation/validation.md)、[plan](../specs/2026-10-12-extension-foundation/plan.md)、[roadmap](../specs/roadmap.md)、[README](../README.md)、[CHANGELOG](../CHANGELOG.md)。
+
+## 2026-10-19 — Phase 1 Production 最後驗收
+
+- 完成事項：依使用者指示重跑 conda `ai` 的 typecheck／build，並在實際 Chrome 重新載入 production extension，完成 popup 關閉重開、版面與 Console 檢查；更新驗收與進度文件。
+- 重要發現／決策與理由：Popup 畫面完整，DOM 的 viewport／content 均為 320 × 113；Console 初始為 0 messages，管理頁的本 extension 未顯示 Errors。這些結果已由實際操作確認。
+- 驗證結果與限制：typecheck／build 與 production 檢查通過。Dev server 啟動成功，但 Computer Use 隨後因目前 DevTools URL 不允許操作而終止工作階段；未能載入開發版驗證文字更新。已停止 dev server，原始碼沒有臨時修改。Phase 1 尚未達全部驗收條件，未提交或合併。
+- 下一步／待確認事項：補驗 README 的開發版文字修改、可見更新與還原流程，通過後再完成 Phase 1 收尾；提交／合併方式仍依約定處理。
+- 相關文件：[validation](../specs/2026-10-12-extension-foundation/validation.md)、[plan](../specs/2026-10-12-extension-foundation/plan.md)、[README](../README.md)、[roadmap](../specs/roadmap.md)。
+
+## 2026-10-12 — 使用者確認 Chrome 載入與 Popup 基本顯示
+
+- 完成事項：使用者依本對話的 production build 載入說明測試後回報「我已測試，可以看到」；將 Chrome 載入與 popup 基本顯示記為通過，同步 spec、roadmap 現況、README 與 changelog。
+- 重要發現／決策與理由：已確認實際 Chrome 可載入並顯示基礎 popup；回報只涵蓋基本顯示，不將未回報的重開、版面、Errors／console 或 dev 更新推定為通過。
+- 驗證結果與限制：使用者操作的基本顯示通過；本機 Chrome 安裝版本 `153.0.8010.55` 由 app 的 Info.plist 取得。其餘手動驗收未完成，Phase 1 仍為進行中；本次只更新紀錄，未改程式或重跑建置。
+- 下一步／待確認事項：確認 popup 關閉重開及版面、Errors／console、dev 產物的修改更新；完成後再收尾與提交／合併。
+- 相關文件：[validation](../specs/2026-10-12-extension-foundation/validation.md)、[plan](../specs/2026-10-12-extension-foundation/plan.md)、[README](../README.md)、[roadmap](../specs/roadmap.md)、[CHANGELOG](../CHANGELOG.md)。
+
+## 2026-10-12 — 建立 Extension 基礎與 conda 開發環境
+
+- 完成事項：依使用者指示開始實作；在既有 conda `ai` env 安裝 Node.js `24.14.0`／npm `11.9.0`，於 repo 建立 WXT／React popup、TypeScript／Vitest 配置、scripts、lockfile、README 及忽略規則；同步 feature spec、tech-stack、roadmap、工作流程現況與 changelog。
+- 重要發現／決策與理由：初次進入 `ai` 時尚無 Node／npm，會沿用 Homebrew。先做 conda dry-run，保留既有 OpenSSL／憑證版本後實際新增 Node 與 8 個必要依賴，安裝交易沒有移除或更新套件。後續 Node／npm 路徑均確認來自 `ai/bin`，npm registry ping 通過。JS 依賴使用專案 `node_modules`；WXT 開發模式採手動載入，production build 僅有 popup，開發用 background／localhost 權限由 WXT 產生。
+- 驗證結果與限制：npm 安裝、lockfile 的離線 npm ci、typecheck、production build、Manifest／資產檢查與 Vitest 配置載入通過；dev server 能啟動。沙箱的本機 socket 限制以授權執行處理。Chrome 電腦操作權限未獲批准，內建瀏覽器預覽被 client 阻擋，因此 popup 畫面、Chrome dev 更新、production 載入及 console 未驗證。尚無核心測試案例；不將零案例視為測試通過。暫時的開發文字修改已還原，dev server 已停止；Phase 1 尚未驗收或合併。
+- 下一步／待確認事項：由使用者依 README 載入 `.output/chrome-mv3`，確認 popup、重開與錯誤狀態，並以 dev 產物檢查修改更新；記錄 Chrome 版本與操作結果。通過後才將 roadmap 的 Phase 1 標示完成，提交／PR／合併依約定處理。
+- 相關文件：[README](../README.md)、[requirements](../specs/2026-10-12-extension-foundation/requirements.md)、[plan](../specs/2026-10-12-extension-foundation/plan.md)、[validation](../specs/2026-10-12-extension-foundation/validation.md)、[roadmap](../specs/roadmap.md)、[CHANGELOG](../CHANGELOG.md)。
+
+## 2026-10-12 — 確認 Extension 基礎規格
+
+- 完成事項：依使用者對 Q1–Q3 的確認，同步 requirements／plan／validation 為 Confirmed，完成 plan 的規格確認任務群組，並更新 changelog。
+- 重要發現／決策與理由：採靜態 popup 顯示「日牌比價」及尚未開放查價的說明；包含 dev／build／typecheck、lockfile、Vitest 基本配置與最小 README；以開發更新、production build 的 Chrome 載入與 popup 操作、錯誤檢查及使用者實際操作作為驗收條件。新增明確 Goals／Constraints 與執行者可決定的細節，依現行 AGENTS 文件規範整理。
+- 驗證結果與限制：規格確認與文件一致性檢查完成；尚未實作 extension，安裝、建置與 Chrome 功能驗收均未驗證，Phase 1 尚未完成。使用者的 AGENTS.md 修改保持原狀；本次規格更新尚未 commit／push。
+- 下一步／待確認事項：規格問題已釐清，下一步為依 plan 建立專案與 popup。提交／PR／合併依使用者約定處理。
+- 相關文件：[requirements](../specs/2026-10-12-extension-foundation/requirements.md)、[plan](../specs/2026-10-12-extension-foundation/plan.md)、[validation](../specs/2026-10-12-extension-foundation/validation.md)、[CHANGELOG](../CHANGELOG.md)。
+
+## 2026-10-12 — 啟動 Extension 基礎規格
+
+- 完成事項：依 roadmap 選定 Phase 1「Extension 基礎」，建立日期目錄與 requirements／plan／validation 草稿；同步 changelog。
+- 重要發現／決策與理由：本地與遠端均無 commits；取得遠端狀態後，以既有文件及排除 Obsidian 設定的 .gitignore 建立本地 main 初始 commit `0beb2d2`，清除尚無對應遠端分支的 upstream，建立 `codex/extension-foundation`。規格沿用已確認技術組合，popup 內容、工具配置與驗收細節標示為待確認。
+- 驗證結果與限制：遠端查核成功且無 branches；既有文件已保存在本地 commit。三份 spec 的 scope／plan／驗收對應、5 個編號任務群組、Draft 狀態，以及 spec／日誌／changelog 的 48 個本地文件連結與空白格式檢查通過。未安裝 dependencies、未實作或驗證 extension，Phase 1 尚未完成。本次尚未 push，新規格草稿尚未 commit。
+- 下一步／待確認事項：以 grilling 分輪釐清 Q1–Q3，依回答同步 spec；使用者確認規格共識後才實作。提交／PR／合併方式另依約定處理。
+- 相關文件：[requirements](../specs/2026-10-12-extension-foundation/requirements.md)、[plan](../specs/2026-10-12-extension-foundation/plan.md)、[validation](../specs/2026-10-12-extension-foundation/validation.md)、[roadmap](../specs/roadmap.md)、[CHANGELOG](../CHANGELOG.md)。
+
 ## 2026-10-11 — 重寫 roadmap 的實作 Phase
 
 - 完成事項：依使用者確認的方向，將 roadmap 重寫為 Extension 基礎、台灣商品資訊、日本商品價格、商品配對、價格解析與測試、Popup 查價流程、MVP 驗收與文件七個 Phase；同步 tech-stack 的處理時機、工作流程的現況與 changelog。

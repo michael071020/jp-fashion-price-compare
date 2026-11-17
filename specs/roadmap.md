@@ -1,11 +1,12 @@
 # Roadmap
 
-每個 Phase 交付一項可單獨實作、審查與驗證的具體成果，依序推進。目前七個 Phase 皆未開始。
+每個 Phase 交付一項可單獨實作、審查與驗證的具體成果，依序推進。目前 Phase 1 實作與驗收完成，以本地 commit 交付，合併待處理；Phase 2–7 皆未開始。
 
 ---
 
 ## Phase 1 — Extension 基礎
 
+- 狀態：實作與驗收完成（2026-11-06），以本地 commit 交付，合併待處理。結果與證據見 [feature validation](./2026-10-12-extension-foundation/validation.md)。
 - 建立 TypeScript／React／WXT 專案與基本開發、建置配置。
 - 建立能開啟並呈現基本內容的 React popup。
 - 確認建置成功，extension 可在 Chrome 載入並開啟 popup。

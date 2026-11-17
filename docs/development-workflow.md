@@ -1,6 +1,6 @@
 # 開發工作流程
 
-更新日期：2026-10-11。
+更新日期：2026-11-17。
 狀態：先手動熟悉流程，暫不導入 skill 或套件。
 
 ## 快速操作手冊
@@ -155,9 +155,9 @@ specs/
 
 ## 目前進度與下一步
 
-- 已有 foundation、工作流程與第一版 constitution：[mission.md](../specs/mission.md)、[tech-stack.md](../specs/tech-stack.md)、[roadmap.md](../specs/roadmap.md)。功能規格與本專案 extension 實作尚未建立。
+- 已有 foundation、工作流程與第一版 constitution：[mission.md](../specs/mission.md)、[tech-stack.md](../specs/tech-stack.md)、[roadmap.md](../specs/roadmap.md)。Phase 1 的 [功能規格](../specs/2026-10-12-extension-foundation/requirements.md)、WXT／React 基礎實作、自動檢查與 Chrome 手動及使用者驗收已完成，以本地 commit 交付，合併待處理。
 - 已建立 [開發日誌](./devlog.md) 與 [changelog](../CHANGELOG.md)，記錄已確認的初期工作與重要文件交付；尚未發布版本。
 - 已確認 HARE MVP 範圍、台日 andST 官網資料來源、TypeScript／React／WXT／Vitest 技術組合及七個 Phase 的 roadmap。
-- 下一步：依 roadmap 選定 Phase 1「Extension 基礎」的首個 feature，確認範圍、策略與驗收方式，再建立功能規格。
+- 下一步：依使用者指示處理 Phase 1 的合併，再進行 Phase 2「台灣商品資訊」的需求釐清與規格建立。
 - 待確認與待驗證：Git 流程、正式配對與取價策略、實際 extension 的 browser-only 可行性，以及 feature 層級的異常處理與驗收細節。
 - 既有商品樣本屬初步觀察，尚未形成正式配對與取價實作決策；後續進度以 roadmap 為準。

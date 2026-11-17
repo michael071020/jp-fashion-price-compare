@@ -8,6 +8,10 @@
 
 ### Added
 
+- 建立 Chrome Manifest V3 的 TypeScript／React／WXT 專案、靜態「日牌比價」popup、開發／建置／型別檢查 scripts、Vitest 基本配置與 npm lockfile；Phase 1 功能驗收通過，包含 production 的 Chrome 載入、重開、版面、Console 及使用者確認的開發更新。
+- 新增 [README](README.md)，說明 conda `ai` 的 Node／npm、專案依賴安裝、開發、production build 與 Chrome 手動載入方式。
+- 建立並確認 Phase 1「Extension 基礎」的 [requirements](specs/2026-10-12-extension-foundation/requirements.md)、[plan](specs/2026-10-12-extension-foundation/plan.md) 與 [validation](specs/2026-10-12-extension-foundation/validation.md)，記錄靜態 popup、基本工程／Vitest 配置、實作與驗收結果。
+- 新增 `.gitignore` 排除本地 Obsidian 設定、dependencies、WXT／建置產物與本機檔案。
 - 建立 [專案基石](docs/project-foundation.md)，記錄 HARE 台日比價 MVP 的目標、範圍、來源、限制及前置觀察。
 - 建立第一版 constitution：[mission.md](specs/mission.md)、[tech-stack.md](specs/tech-stack.md)、[roadmap.md](specs/roadmap.md)，記錄目標、技術方向與開發規劃。
 - 建立 [開發工作流程](docs/development-workflow.md) 與 [AGENTS.md](AGENTS.md)，提供規劃、feature 開發、研究、驗收及跨對話接手指引。
