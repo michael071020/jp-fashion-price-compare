@@ -1,6 +1,6 @@
 # Extension 基礎 — Plan
 
-- 狀態：實作與驗收完成（2026-11-06）；本地 commit 交付，合併待處理。
+- 狀態：實作與驗收完成（2026-11-06）；已合併至本地 `main`（2026-11-17）。
 - 依據：[Requirements](./requirements.md)、[Validation](./validation.md)。
 - 使用者於 2026-10-12 確認 popup 內容、工程配置與驗收標準。
 
@@ -42,4 +42,4 @@
 - [x] 同步 spec、validation 結果、開發日誌、roadmap 現況及 changelog。
 - [x] 全部驗收通過後將 roadmap 的 Phase 1 標示為實作與驗收完成。
 - [x] 本地提交方式已確認：依使用者 2026-11-17 指示，將目前變更提交至 `codex/extension-foundation`。
-- [ ] PR／合併依後續使用者指示辦理。
+- [x] 依使用者 2026-11-17 指示，將功能分支 fast-forward 合併至本地 `main`，包含 commit `87d6705`。

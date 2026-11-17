@@ -2,7 +2,7 @@
 
 在台灣 andST 瀏覽 HARE 商品時，透過 Chrome Extension 查看同商品的日本價格與連結。
 
-Phase 1「Extension 基礎」實作與驗收已完成：建立 TypeScript／React／WXT 基礎與靜態 popup，顯示「日牌比價」及「商品查價功能尚未開放」。Production build 的 Chrome 載入、popup 重開、版面、Console 及開發更新檢查均已通過。成果以本地 commit 交付，合併待處理；商品擷取、配對與查價尚未實作。
+Phase 1「Extension 基礎」已完成並合併至本地 `main`：建立 TypeScript／React／WXT 基礎與靜態 popup，顯示「日牌比價」及「商品查價功能尚未開放」。Production build 的 Chrome 載入、popup 重開、版面、Console 及開發更新檢查均已通過。商品擷取、配對與查價尚未實作。
 
 ## 環境與安裝
 

@@ -4,6 +4,14 @@
 
 本文件於 2026-10-11 建立。標示「補記」的項目依既有文件記載與已確認對話整理，涵蓋可確認的初期成果；未以未確認資訊重建完整歷程。建立時 repo 尚無 commit，未有可引用的 commit／PR，也尚未發布版本。
 
+## 2026-11-17 — Phase 1 合併至本地 Main
+
+- 完成事項：依使用者「可以合併」指示，將 `codex/extension-foundation` fast-forward 合併至本地 `main`，包含功能 commit `87d6705`；同步規格、roadmap、README 與工作流程的交付狀態，本筆紀錄隨收尾文件 commit 保存。
+- 重要發現／決策與理由：合併前工作目錄乾淨，`main` 是功能分支的祖先，可直接 fast-forward，沒有衝突；保留功能分支，不執行 push。
+- 驗證結果與限制：確認本地 `main` 包含功能 commit；本次只進行合併與文件收尾，沿用既有驗收，沒有重跑功能測試。Phase 1 已完成，尚未發布或同步遠端。
+- 下一步／待確認事項：依使用者後續指示處理遠端同步，並進行 Phase 2「台灣商品資訊」的規格討論。
+- 相關文件：[validation](../specs/2026-10-12-extension-foundation/validation.md)、[plan](../specs/2026-10-12-extension-foundation/plan.md)、[roadmap](../specs/roadmap.md)、功能 commit `87d6705`。
+
 ## 2026-11-17 — Phase 1 本地 Commit 交付
 
 - 完成事項：依使用者「commit 變更」指示，整理 Phase 1 程式、lockfile、規格、驗收與專案文件，以及既有且已確認的 AGENTS.md 文件規範變更，隨本筆紀錄提交至 `codex/extension-foundation`；同步目前交付狀態。

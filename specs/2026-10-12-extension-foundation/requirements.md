@@ -1,7 +1,7 @@
 # Extension 基礎 — Requirements
 
 - 日期：2026-10-12。
-- 狀態：實作與驗收完成（2026-11-06）；本地 commit 交付，合併待處理。
+- 狀態：實作與驗收完成（2026-11-06）；已合併至本地 `main`（2026-11-17）。
 - 對應：[roadmap Phase 1](../roadmap.md#phase-1--extension-基礎)。
 - Branch：`codex/extension-foundation`。
 

@@ -1,6 +1,6 @@
 # Extension 基礎 — Validation
 
-- 狀態：功能驗收通過（2026-11-06）；使用者已確認本地提交，合併待處理。
+- 狀態：功能驗收通過（2026-11-06）；已合併至本地 `main`（2026-11-17）。
 - 依據：[Requirements](./requirements.md)、[Plan](./plan.md)。
 - 目的：驗證 Phase 1 可開發、建置、在 Chrome 載入並開啟 React popup；商品資料與 browser-only 查價能力留待後續驗證。
 
@@ -47,7 +47,7 @@
 - [x] 驗證結果含環境、操作、證據與限制；沒有未通過或未驗證的本階段功能驗收項目。
 - [x] README、roadmap、開發日誌與 changelog 反映實際交付。
 - [x] 使用者於 2026-11-17 確認將目前變更提交至功能分支。
-- [ ] PR／合併依後續使用者指示辦理。
+- [x] 依使用者 2026-11-17 指示，將功能分支 fast-forward 合併至本地 `main`；確認 `main` 包含 commit `87d6705`。
 
 ## 驗證結果
 
