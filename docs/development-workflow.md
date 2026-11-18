@@ -1,6 +1,6 @@
 # 開發工作流程
 
-更新日期：2026-11-17。
+更新日期：2026-11-18。
 狀態：先手動熟悉流程，暫不導入 skill 或套件。
 
 ## 快速操作手冊
@@ -19,7 +19,7 @@
 3. 建立功能分支與三份文件：`requirements.md`、`plan.md`、`validation.md`。
 4. 審查並確認規格 → 開始實作。
 5. 依驗收條件檢查並實際操作 → 修正至通過。
-6. 驗收通過後更新 roadmap、開發日誌與 changelog 的 `Unreleased`，依約定提交與合併 → 選下一個 feature。
+6. 驗收通過後更新 roadmap、開發日誌與 changelog 的 `Unreleased`，依 [Git 工作流程](#git-工作流程) 提交與 PR 合併 → 選下一個 feature。
 
 ### 過程中需要研究或改變方案
 
@@ -129,7 +129,61 @@ specs/
 4. **審查後實作**：確認需求、任務與驗收一致；使用者確認需求、重大技術選擇及驗收方式後，依 `plan.md` 執行。
 5. **同步變動**：若需求、資料來源、架構或重要技術假設改變，先討論確認，再同步文件與程式。
 6. **驗證與驗收**：依 `validation.md` 測試、手動檢查與審查；記錄結果和限制，修正未通過項目，使用者操作確認。
-7. **收尾**：完成條件通過後，更新 roadmap、開發日誌與 changelog 的 `Unreleased`，依約定提交與合併，再選下一個 feature。
+7. **收尾**：完成條件通過後，更新 roadmap、開發日誌與 changelog 的 `Unreleased`，依 [Git 工作流程](#git-工作流程) 提交與 PR 合併，再選下一個 feature。
+
+## Git 工作流程
+
+已確認規則，採用日期：2026-11-18。適用於使用者與 coding agent 的專案協作。
+
+### 授權與提醒
+
+- **使用者決定操作，Codex 提醒與準備內容**：到適合的時機，Codex 先說明建議動作、理由、變更範圍與目標，等使用者明確指示後才執行。
+- 所有 Git 操作均依上述方式授權，包含狀態查詢、fetch／pull、建立或切換分支、commit、push、建立或更新 PR、合併、刪除分支及 tag。要求開發功能或修改文件，不視為已授權這些操作。
+- 已授權操作所需的狀態與範圍檢查可一併完成；例如要求 commit，可檢查並暫存該次變更後提交。授權 commit 不包含 push，授權 push 不包含建立 PR 或合併；先前 feature 的指示不套用到下一個 feature。
+- 使用者可一次明確指示多項操作；Codex 在該範圍內執行，範圍不明或遇到需改變方案的狀況時先釐清。
+- 提醒要具體：commit 提供檔案範圍與訊息草案；push 提供遠端與分支；PR 提供來源／目標分支、標題與內容；合併提供 PR、驗收結果與 Merge commit 方式。提醒後保持待指示，不自行接續下一項操作。
+
+### 分支與 SDD
+
+- `main` 保存已整合的成果；日常變更在功能分支進行，經 PR 合併，不直接在 `main` 開發或日常 push `main`。
+- 每個 feature 對應一個功能分支、一組 feature spec 與一個 PR。分支採 `codex/<feature-name>`，例如 `codex/taiwan-product-info`；獨立文件變更可使用 `codex/docs-<topic>`，不需硬套功能規格目錄。
+- 同一 feature 的規格、程式、測試與收尾文件放在同一分支；無關變更分開處理，平行工作依 [Codex 對話與工作目錄](#codex-對話與工作目錄) 使用 worktree。
+- 功能規格由使用者確認後才開始實作；重要需求或方案變更先討論並同步 spec。可先提交已確認的 spec，再逐步提交實作與測試，保留 SDD 歷程。
+
+### 操作順序與完成條件
+
+以下各步驟的 Git 動作都須先取得對應指示，不因列在流程中就自動執行。
+
+| 時機 | Codex 提醒與準備 | 授權後的動作／完成條件 |
+| --- | --- | --- |
+| 開始 feature | 提議檢查工作目錄、同步 `main` 與建立分支；說明分支名稱。 | 依指示查詢、同步與建立分支，確認從最新 `main` 出發，保留未提交工作；有衝突或不明變更先釐清。 |
+| 規格確認或一段工作完成 | 建議將一項說得清楚、可獨立回顧的變更 commit，提供範圍與訊息。 | 檢查暫存內容、提交，回報 commit ID 與剩餘未提交變更；不必等整個 feature 完成。 |
+| 有需要備份或同步的 commits | 提醒可 push 功能分支，說明遠端、分支與是否尚未驗收。 | 依指示 push 並確認結果；push 只表示同步，不表示功能完成或產品發布。 |
+| 需要回饋或準備交付 | 提供 PR 草稿，包含變更摘要、spec 連結、檢查結果及限制。 | 依指示建立 PR；未完成時使用 Draft PR，驗收完成後再依指示轉為可審查狀態。 |
+| 實作與驗收通過 | 確認實作符合 spec，準備相關檢查與使用者驗收證據，提醒可合併。 | 使用者明確指示後，透過 PR 以 **Merge commit** 合併至 `main`，保留分支內每筆 commit；回報合併結果。 |
+| 合併完成 | 提醒可更新本地 `main`，說明來源分支狀態與下一個工作。 | 依指示更新本地 `main`；功能分支先保留，刪除也等待使用者指示。下一個 feature 使用新分支。 |
+
+### Commit 內容與格式
+
+- 一筆 commit 對應一項有意義的變更，避免混入無關工作；spec 與實作可分開提交，提交時仍需清楚標示當時的完成狀態。
+- 訊息採 `類型: 說明`，以英文簡短描述變更；常用 `feat`、`fix`、`docs`、`test`、`refactor`、`chore`。Codex 每次先提供適合本次內容的訊息供使用者確認。
+- 例如：`docs: define Taiwan product information requirements`、`feat: extract Taiwan HARE product details`、`test: cover missing product identifiers`。
+- 依 `.gitignore` 排除套件、建置產物及本機設定；lockfile 隨依賴變更提交。既有且與本次無關的使用者變更，先說明範圍再決定是否納入。
+
+### 合併前檢查與紀錄
+
+- 以該 feature 的三份 spec 與 `validation.md` 核對範圍及驗收結果；必要自動與手動檢查通過，使用者完成實際操作確認。
+- 檢查依變更內容選擇：程式變更執行相關型別、建置及測試；純文件變更檢查一致性、格式與連結，不需重跑整套程式測試。無測試案例不視為測試通過。
+- 合併前在 PR 的變更中完成 roadmap、devlog 與 changelog 的必要更新。Roadmap 記錄實作與驗收進度；提交與合併歷程以 Git／PR 為準，不為更新「已合併」狀態直接修改 `main`。
+- 功能驗收、commit、push、合併與產品發布是不同狀態；完成前一項不表示後續項目已完成或已授權。
+
+### 首次啟用與限制
+
+- Phase 1 在本規則採用前已於本地 commit 並 fast-forward 合併至 `main`，保留既有歷史；後續 feature 採本節的 PR 與 Merge commit 流程。
+- 本次規則文件的提交方式及首次 GitHub 同步另依使用者指示處理。首次同步可提議初始化遠端 `main`，列明待推送 commits，取得明確指示後才執行；這是初始化安排，不作為日常直接 push `main` 的慣例。
+- 這是文件約定，本次不包含 GitHub 分支保護、CI 或 Git hook 的設定；需要自動化時另行討論。
+
+流程參考：[GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)、[Merge commit](https://docs.github.com/en/pull-requests/reference/pull-request-merges)、[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)。授權範圍與 SDD 整合方式為本專案已確認的協作決策。
 
 ## 研究與其他輔助文件
 
@@ -158,6 +212,7 @@ specs/
 - 已有 foundation、工作流程與第一版 constitution：[mission.md](../specs/mission.md)、[tech-stack.md](../specs/tech-stack.md)、[roadmap.md](../specs/roadmap.md)。Phase 1 的 [功能規格](../specs/2026-10-12-extension-foundation/requirements.md)、WXT／React 基礎實作、自動檢查與 Chrome 手動及使用者驗收已完成，成果已合併至本地 `main`。
 - 已建立 [開發日誌](./devlog.md) 與 [changelog](../CHANGELOG.md)，記錄已確認的初期工作與重要文件交付；尚未發布版本。
 - 已確認 HARE MVP 範圍、台日 andST 官網資料來源、TypeScript／React／WXT／Vitest 技術組合及七個 Phase 的 roadmap。
-- 下一步：進行 Phase 2「台灣商品資訊」的需求釐清與規格建立。
-- 待確認與待驗證：Git 流程、正式配對與取價策略、實際 extension 的 browser-only 可行性，以及 feature 層級的異常處理與驗收細節。
+- 已確認 [Git 工作流程](#git-工作流程)：每個 feature 經 PR 以 Merge commit 合併，Git 操作由 Codex 提醒並等待使用者明確指示。
+- 下一步：依使用者指示處理首次 GitHub 同步，再進行 Phase 2「台灣商品資訊」的需求釐清與規格建立。
+- 待確認與待驗證：正式配對與取價策略、實際 extension 的 browser-only 可行性，以及 feature 層級的異常處理與驗收細節。
 - 既有商品樣本屬初步觀察，尚未形成正式配對與取價實作決策；後續進度以 roadmap 為準。

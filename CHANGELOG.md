@@ -19,6 +19,7 @@
 
 ### Changed
 
+- 訂定 [Git 工作流程](docs/development-workflow.md#git-工作流程)：每個 feature 經 PR 以 Merge commit 合併，Git 操作先提醒時機與建議內容並等待使用者明確指示；同步 AGENTS.md 導引。
 - 將 [roadmap](specs/roadmap.md) 重寫為七個具體實作 Phase，並同步技術文件的處理時機與工作流程的現況。
 - 釐清 foundation 的初始背景角色、constitution 的現行規劃角色及 feature 規格的功能責任；工作歷程與進度由日誌及 roadmap 分別維護。
 - 明定 agent 的開發日誌與 changelog 更新義務，涵蓋重要文件變更；交付成果加入 `Unreleased`，發布時整理版本號與日期。

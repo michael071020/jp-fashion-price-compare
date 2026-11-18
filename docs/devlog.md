@@ -4,6 +4,22 @@
 
 本文件於 2026-10-11 建立。標示「補記」的項目依既有文件記載與已確認對話整理，涵蓋可確認的初期成果；未以未確認資訊重建完整歷程。建立時 repo 尚無 commit，未有可引用的 commit／PR，也尚未發布版本。
 
+## 2026-11-18 — Git 工作流程文件本地提交
+
+- 完成事項：依使用者「先 commit 這一個改動」指示，將 AGENTS.md、開發工作流程、本日誌及 changelog 的規則變更以 `docs: define Git collaboration workflow` 提交；本筆紀錄隨同保存。
+- 重要發現／決策與理由：這次為新規則的首次啟用文件，依目前工作目錄在本地 `main` 保存；日後變更依已確認的功能分支／PR／Merge commit 流程辦理。本次授權只包含 commit。
+- 驗證結果與限制：已檢查四份文件的提交範圍、格式與本地連結，沒有程式變更或重跑功能測試；未 push、建立 PR 或修改 GitHub 設定。
+- 下一步／待確認事項：提醒可進行首次 GitHub 同步，待使用者指示後再確認遠端與待推送範圍。
+- 相關文件：[Git 工作流程](./development-workflow.md#git-工作流程)、[AGENTS.md](../AGENTS.md)、[CHANGELOG](../CHANGELOG.md)。
+
+## 2026-11-18 — 訂定 Git 工作流程
+
+- 完成事項：依使用者確認，將完整 Git 流程寫入工作流程文件，在 AGENTS.md 加入簡短授權規則與導引，並同步本日誌及 changelog。
+- 重要發現／決策與理由：每個 feature 使用功能分支與 PR，以 Merge commit 保留 SDD 各筆提交歷程。Codex 提醒 commit／push 等時機並提供具體範圍、訊息與目標；所有 Git 動作均等待使用者明確指示，各項授權分開。保留 Phase 1 既有歷史，首次同步遠端另行授權。
+- 驗證結果與限制：本次只修改文件，檢查格式、連結、授權語句與既有流程一致性；未執行 Git 操作、程式測試或修改 GitHub 設定。新規則尚未提交或推送。
+- 下一步／待確認事項：提醒可保存本次文件，建議 commit message 為 `docs: define Git collaboration workflow`；等使用者指示後再進行 Git 查詢、分支／提交安排及首次 push。
+- 相關文件：[Git 工作流程](./development-workflow.md#git-工作流程)、[AGENTS.md](../AGENTS.md)、[CHANGELOG](../CHANGELOG.md)。
+
 ## 2026-11-17 — Phase 1 合併至本地 Main
 
 - 完成事項：依使用者「可以合併」指示，將 `codex/extension-foundation` fast-forward 合併至本地 `main`，包含功能 commit `87d6705`；同步規格、roadmap、README 與工作流程的交付狀態，本筆紀錄隨收尾文件 commit 保存。
