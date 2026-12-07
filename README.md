@@ -4,6 +4,10 @@
 
 Phase 1「Extension 基礎」已完成並合併至本地 `main`：建立 TypeScript／React／WXT 基礎與靜態 popup，顯示「日牌比價」及「商品查價功能尚未開放」。Production build 的 Chrome 載入、popup 重開、版面、Console 及開發更新檢查均已通過。商品擷取、配對與查價尚未實作。
 
+## 文件導覽
+
+想了解 SDD 各份文件的位置、用途與關係，先看 [SDD 文件地圖](docs/development-workflow.md#sdd-文件地圖)。地圖集中在開發工作流程文件維護。
+
 ## 環境與安裝
 
 - Node.js 24，由 conda 管理；npm 隨 conda-forge 的 `nodejs` 提供。

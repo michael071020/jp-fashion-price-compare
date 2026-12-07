@@ -1,6 +1,6 @@
 # 開發工作流程
 
-更新日期：2026-11-18。
+更新日期：2026-11-27。
 狀態：先手動熟悉流程，暫不導入 skill 或套件。
 
 ## 快速操作手冊
@@ -32,18 +32,40 @@
 - [project-foundation.md](./project-foundation.md) 提供初始目標、範圍、限制與背景；constitution 建立後，現行目標、技術與規劃以三份 constitution 文件為依據。本文件記錄操作流程。
 - 已確認的需求、決策與驗收方式寫回 repo 文件，供跨對話接手。
 
-## 課程文件結構
+## SDD 文件地圖
+
+這張圖用來理解本專案的 SDD 文件位置與用途，只列文件角色，省略程式碼與工具設定。`YYYY-MM-DD-<feature-name>/` 代表每個功能各自建立的規格目錄，不是實際目錄名稱。
 
 ```text
-specs/
-├── mission.md
-├── tech-stack.md
-├── roadmap.md
-└── YYYY-MM-DD-<feature-name>/
-    ├── requirements.md
-    ├── plan.md
-    └── validation.md
+專案根目錄/
+│
+├── README.md                  # 專案入口：這是什麼、如何安裝與執行
+├── AGENTS.md                  # Agent 指引：協作規則、該讀哪些文件
+├── CHANGELOG.md               # 交付紀錄：新增或改變了什麼
+│
+├── docs/                      # 背景與工作方式
+│   ├── project-foundation.md  # 初始想法：為什麼做、原始需求與限制
+│   ├── development-workflow.md
+│   │                          # 開發流程：如何討論、寫規格、實作與驗收
+│   └── devlog.md              # 工作歷程：做了什麼、原因、結果與下一步
+│
+└── specs/                     # 現行規格：開發所依據的內容
+    │
+    │   ┌─ 專案層級（Constitution）
+    ├── mission.md             # 做什麼：目標、範圍、成功條件
+    ├── tech-stack.md          # 用什麼做：技術選擇、理由與架構限制
+    ├── roadmap.md             # 按什麼順序做：各階段成果與目前進度
+    │
+    │   ┌─ 功能層級（每個功能各有一組）
+    └── YYYY-MM-DD-<feature-name>/
+        ├── requirements.md    # 這次要做什麼：需求、範圍與已確認決策
+        ├── plan.md            # 這次怎麼做：實作步驟與待辦任務
+        └── validation.md      # 怎樣算完成：驗收方法、條件與實際結果
 ```
+
+閱讀關係是：**背景 → 專案方向 → 功能規格 → 程式實作 → 驗收**。`devlog.md` 與 `CHANGELOG.md` 記錄過程與交付成果，幫助中斷後重新接上進度；現行進度仍以 `roadmap.md` 為準。
+
+本節集中維護文件地圖，README 以連結導向本節。文件新增、移動、改名或用途調整時，由該次變更的執行者同步更新地圖與相關連結；新增個別 feature 時沿用目錄範本，不逐一列入，也不展開程式檔案。
 
 - **Constitution（專案指引）**：
   - `mission.md`：目標、對象、價值與成功條件。
