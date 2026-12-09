@@ -9,7 +9,8 @@ export default defineConfig({
   },
   manifest: {
     name: '日牌比價',
-    description: 'HARE 台日比價工具；目前提供基本介面，商品查價功能尚未開放。',
+    description: '日牌比價工具，目前可查看台灣 andST 商品名稱、售價和規格供貨狀態。',
+    permissions: ['activeTab', 'scripting'],
     action: {
       default_title: '日牌比價',
     },

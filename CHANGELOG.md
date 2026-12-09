@@ -8,6 +8,8 @@
 
 ### Added
 
+- 在台灣 andST 商品頁點開 popup 時，顯示品名、台灣售價與各規格的可購買狀態。特價商品同時顯示原價及特價，並擷取兩種商品編號供後續配對。四個商品樣本已通過 Chrome 與使用者驗收。[Phase 2 驗收紀錄](specs/2026-12-04-taiwan-product-info/validation.md)
+- 建立 Phase 2「台灣商品資訊」的 [需求](specs/2026-12-04-taiwan-product-info/requirements.md)、[實作計畫](specs/2026-12-04-taiwan-product-info/plan.md) 與 [驗收方案](specs/2026-12-04-taiwan-product-info/validation.md)。同步 [Mission](specs/mission.md) 與 [Roadmap](specs/roadmap.md)，將台灣商品名稱、售價及各顏色與尺寸組合的可購買狀態納入 MVP。
 - 建立 Chrome Manifest V3 的 TypeScript／React／WXT 專案、靜態「日牌比價」popup、開發／建置／型別檢查 scripts、Vitest 基本配置與 npm lockfile；Phase 1 功能驗收通過，包含 production 的 Chrome 載入、重開、版面、Console 及使用者確認的開發更新。
 - 新增 [README](README.md)，說明 conda `ai` 的 Node／npm、專案依賴安裝、開發、production build 與 Chrome 手動載入方式。
 - 建立並確認 Phase 1「Extension 基礎」的 [requirements](specs/2026-10-12-extension-foundation/requirements.md)、[plan](specs/2026-10-12-extension-foundation/plan.md) 與 [validation](specs/2026-10-12-extension-foundation/validation.md)，記錄靜態 popup、基本工程／Vitest 配置、實作與驗收結果。

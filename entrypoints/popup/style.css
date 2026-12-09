@@ -31,3 +31,46 @@ p {
   font-size: 14px;
   line-height: 1.6;
 }
+
+.product-name {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.price strong {
+  color: #1f2937;
+}
+
+.popup h3 {
+  margin: 16px 0 6px;
+  font-size: 14px;
+}
+
+.variants {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.variants li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.availability {
+  flex-shrink: 0;
+  color: #4b5563;
+}

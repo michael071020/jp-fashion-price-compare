@@ -4,6 +4,41 @@
 
 本文件於 2026-10-11 建立。標示「補記」的項目依既有文件記載與已確認對話整理，涵蓋可確認的初期成果；未以未確認資訊重建完整歷程。建立時 repo 尚無 commit，未有可引用的 commit／PR，也尚未發布版本。
 
+## 2026-12-08 — Phase 2 使用者驗收通過
+
+- 使用者切換至目前的 dev extension 後，確認一般價、特價、部分規格缺貨及全部售完四個商品樣本均能正確讀取，popup 的規格列表可見。Codex 的 production build Chrome 驗證已於本次實作完成。
+- 已同步 [驗收紀錄](../specs/2026-12-04-taiwan-product-info/validation.md)、[實作計畫](../specs/2026-12-04-taiwan-product-info/plan.md)、[Roadmap](../specs/roadmap.md) 與 [Changelog](../CHANGELOG.md)。Phase 2 功能驗收完成，待依專案 Git 流程提交與合併。
+
+## 2026-12-08 — 實作並驗證台灣商品資訊
+
+- 已在 Chrome popup 顯示台灣 andST 商品名稱、一般價或原價與特價，以及各顏色與尺寸組合的可購買狀態。開啟 popup 時才用 `activeTab` 與 `scripting` 讀取頁面。經使用者確認，日本貨號只讀商品描述的「商品貨號」，缺少時保留未知。
+- Typecheck、production build 與 10 個 Vitest 案例通過。Chrome 158.0.8127.108 用實際 production extension 查驗四個商品、分頁切換、選規格後重開與非商品頁提示。原特價樣本的價格已變動，依當下頁面核對。原全缺貨樣本已關閉，改用 RAGEBLUE `12195616`，兩個規格均售完。
+- 已更新 [使用說明](../README.md)、[Phase 2 驗收紀錄](../specs/2026-12-04-taiwan-product-info/validation.md)、[Roadmap](../specs/roadmap.md) 與 [Changelog](../CHANGELOG.md)。下一步由使用者挑一至兩個商品頁確認操作與顯示。
+
+## 2026-12-07 — 精簡 Phase 2 的實作與驗收流程
+
+- 使用者確認先讓正式 popup 顯示目前商品的品名，並沿用同一段程式補上價格、規格與兩種編號。用現有 Vitest 測資料轉換，Codex 負責四個 Chrome 樣本的完整檢查，使用者挑一至兩頁驗收操作與顯示。
+- 已同步 [實作計畫](../specs/2026-12-04-taiwan-product-info/plan.md) 與 [驗收方案](../specs/2026-12-04-taiwan-product-info/validation.md)。本次為文件更新，實作與 Chrome 功能驗收尚未執行。
+
+## 2026-12-07 — 確認日本商品貨號的主要來源
+
+- 使用者確認以台灣商品描述標示的「商品貨號」為主，品名後綴只作輔助比對。若商品描述未提供貨號，是否可改用明細的「貨號」仍待確認。
+- 已同步 [需求](../specs/2026-12-04-taiwan-product-info/requirements.md)、[實作計畫](../specs/2026-12-04-taiwan-product-info/plan.md) 與 [驗收方案](../specs/2026-12-04-taiwan-product-info/validation.md)。本次為規格決策，貨號擷取功能待實作與驗證。
+
+## 2026-12-04 — 確認 Phase 2 範圍並建立規格
+
+- 使用者確認 popup 顯示台灣商品名稱、售價，以及各顏色與尺寸組合的可購買狀態，並擷取兩種商品編號供後續核對與配對。銷量、商品尺寸表、材質說明與 DETAIL 保留至後續討論。
+- 台灣商品資訊依 andST 共用頁面結構擷取。延續 12/01 的頁面研究，GLOBAL WORK 樣本直接納入多尺寸和部分缺貨的驗收案例。HARE 仍是完整台日比價的主要驗收情境。
+- 已建立 Phase 2 三份規格並同步 Mission、Roadmap 與 Changelog。讀取方案與驗收細節待審查，extension 實作與功能驗證尚未開始。
+- 相關文件見 [Requirements](../specs/2026-12-04-taiwan-product-info/requirements.md)、[Plan](../specs/2026-12-04-taiwan-product-info/plan.md)、[Validation](../specs/2026-12-04-taiwan-product-info/validation.md)、[Mission](../specs/mission.md)、[Roadmap](../specs/roadmap.md) 與 [Changelog](../CHANGELOG.md)。
+
+## 2026-12-01 — 查驗台灣 andST 商品頁的價格、庫存與商品明細
+
+- 在 Chrome 檢查三個台灣商品頁載入後的 DOM。HARE 特價樣本 `12220874` 的原價 NT$3,990 與特價 NT$3,390 分別出現在 `.salepage-suggestprice` 和 `.salepage-price`。HARE 全部售完樣本 `12191210` 初始已顯示「貨到通知我」，三個規格都有 `sold-out` 標記，購物車與結帳按鈕也未出現。
+- GLOBAL WORK 樣本 `12235613` 初始列出 12 個顏色與尺寸組合。碳灰 XL 售完，碳灰 M／L 可購買。頁面可讀到「已賣出 23 件」及尺寸、材質說明、DETAIL 的 HTML 表格。三個樣本的明細欄位有差異，例如「全長」與「衣長」、「材質」與「材質成分」，重量也只在其中一頁出現。
+- 本次唯讀檢查頁面 DOM，並以選取部分規格核對按鈕狀態。實際 extension 的讀取流程與 HARE 多尺寸組合仍待驗證。銷量、尺寸表、材質與 DETAIL 的研究結果可供後續確認顯示範圍。
+- 樣本來源見 [部分缺貨與商品明細](https://www.dot-st.tw/SalePage/Index/12235613)、[HARE 特價](https://www.dot-st.tw/SalePage/Index/12220874) 和 [HARE 全部售完](https://www.dot-st.tw/SalePage/Index/12191210)。
+
 ## 2026-11-18 — Git 工作流程文件本地提交
 
 - 完成事項：依使用者「先 commit 這一個改動」指示，將 AGENTS.md、開發工作流程、本日誌及 changelog 的規則變更以 `docs: define Git collaboration workflow` 提交；本筆紀錄隨同保存。
