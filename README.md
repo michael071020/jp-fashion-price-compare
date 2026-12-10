@@ -4,6 +4,10 @@
 
 Phase 1「Extension 基礎」已完成並合併至本地 `main`。Phase 2 採用現有 TypeScript／React／WXT popup 讀取台灣商品資訊，實作與驗收進度見 [Roadmap](specs/roadmap.md)。
 
+## 文件導覽
+
+想了解 SDD 各份文件的位置、用途與關係，先看 [SDD 文件地圖](docs/development-workflow.md#sdd-文件地圖)。地圖集中在開發工作流程文件維護。
+
 ## 環境與安裝
 
 - Node.js 24，由 conda 管理；npm 隨 conda-forge 的 `nodejs` 提供。
