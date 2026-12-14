@@ -1,8 +1,8 @@
 # 日牌比價 — JP Fashion Price Compare
 
-在台灣 andST 瀏覽 HARE 商品時，透過 Chrome Extension 查看同商品的日本價格與連結。
+在台灣 andST 商品頁開啟 Chrome Extension，即可查看品名、台灣售價及各顏色與尺寸組合的可購買狀態。HARE 的日本價格與商品連結會在後續階段加入。
 
-Phase 1「Extension 基礎」已完成並合併至本地 `main`：建立 TypeScript／React／WXT 基礎與靜態 popup，顯示「日牌比價」及「商品查價功能尚未開放」。Production build 的 Chrome 載入、popup 重開、版面、Console 及開發更新檢查均已通過。商品擷取、配對與查價尚未實作。
+Phase 1「Extension 基礎」已完成並合併至本地 `main`。Phase 2 採用現有 TypeScript／React／WXT popup 讀取台灣商品資訊，實作與驗收進度見 [Roadmap](specs/roadmap.md)。
 
 ## 文件導覽
 
@@ -56,11 +56,11 @@ npm run build
 
 1. 在 `chrome://extensions` 開啟 Developer mode。
 2. 點選 Load unpacked，選擇 repo 內的 **`.output/chrome-mv3`**，不是 repo 根目錄或 dev 目錄。
-3. 從工具列 Extensions 選單開啟「日牌比價」。應看到標題及「商品查價功能尚未開放」。
-4. 關閉 popup 後再次開啟，確認內容完整、沒有多餘捲軸。
+3. 打開 [台灣 andST HARE 商品樣本](https://www.dot-st.tw/SalePage/Index/12299916)，從工具列的 Extensions 選單開啟「日牌比價」。確認品名、售價與規格狀態符合當時的網頁。
+4. 如果商品有特價，popup 會同時列出原價與特價。可另開 [特價樣本](https://www.dot-st.tw/SalePage/Index/12220874) 或 [部分規格缺貨樣本](https://www.dot-st.tw/SalePage/Index/12235613)，關閉重開 popup 後核對目前分頁的內容。
 5. 檢查 extension 管理頁的 Errors；右鍵 popup → Inspect，在 Console 確認沒有本功能造成的未處理錯誤。
 
-重建後在 extension 管理頁按 Reload。Production build 可獨立執行，不需要 dev server。
+商品頁剛開啟時，等網頁顯示售價與規格，再開啟 popup。重建後在 extension 管理頁按 Reload。Production build 可獨立執行，不需要 dev server。
 
 ## 測試
 
@@ -68,18 +68,19 @@ npm run build
 npm test
 ```
 
-Vitest 已配置 WXT 整合與 Node 測試環境，供後續商品配對、價格解析與關鍵流程使用。目前沒有測試案例；執行時會回報 `No test files found`，不視為測試通過，也不加入占位測試。
+Vitest 使用現有 WXT 整合與 Node 環境，核對台灣商品網址、兩種商品編號、價格與規格狀態的資料轉換。
 
 ## 程式與文件
 
 | 路徑 | 用途 |
 | --- | --- |
-| `entrypoints/popup/` | HTML 入口、React 掛載、靜態介面與樣式。 |
+| `entrypoints/popup/` | HTML 入口、React 掛載、商品資訊介面與樣式。 |
+| `utils/taiwan-product*.ts` | 台灣商品頁讀取、資料轉換與測試。 |
 | `wxt.config.ts` | Chrome Manifest V3、React module 與手動載入開發模式。 |
 | `vitest.config.ts` | WXT／Vitest 測試基礎。 |
 | `.output/`、`.wxt/` | 自動產生的建置與型別檔案，不提交 Git。 |
 
-後續資料取得、配對與價格解析應獨立於 popup 呈現層；原始碼與 production build 沒有商品網站權限、content script 或 background。
+開啟 popup 時，extension 使用 `activeTab` 臨時存取目前分頁，再用 `scripting` 讀取商品頁內容。頁面讀取與資料轉換獨立於 React 介面。
 
 WXT 的開發產物會自動加入 localhost 權限、開發用 background 及 reload 功能；這些不會出現在 production build。
 
@@ -87,5 +88,6 @@ WXT 的開發產物會自動加入 localhost 權限、開發用 background 及 r
 - [Tech stack](specs/tech-stack.md)：技術選擇與原則。
 - [Roadmap](specs/roadmap.md)：開發階段與進度。
 - [Phase 1 requirements](specs/2026-10-12-extension-foundation/requirements.md)、[plan](specs/2026-10-12-extension-foundation/plan.md)、[validation](specs/2026-10-12-extension-foundation/validation.md)：本階段規格與驗收紀錄。
+- Phase 2 見 [需求](specs/2026-12-04-taiwan-product-info/requirements.md)、[實作計畫](specs/2026-12-04-taiwan-product-info/plan.md) 與 [驗收紀錄](specs/2026-12-04-taiwan-product-info/validation.md)。
 
 尚未發布；package／manifest 的 `0.0.1` 是開發用版本值。
