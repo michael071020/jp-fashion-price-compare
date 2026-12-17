@@ -4,6 +4,26 @@
 
 本文件於 2026-10-11 建立。標示「補記」的項目依既有文件記載與已確認對話整理，涵蓋可確認的初期成果；未以未確認資訊重建完整歷程。建立時 repo 尚無 commit，未有可引用的 commit／PR，也尚未發布版本。
 
+## 2026-12-17 — Phase 3 規格審閱與查詢限制確認
+
+- 使用者已讀完三份規格，確認採用[日本站查詢限制](../specs/2026-12-17-japan-product-info/requirements.md#降低官網負擔)。同時最多 1 筆，請求開始至少相隔 3 秒，10 秒逾時，不自動重試。429 至少暫停 5 分鐘，遵守更長的 Retry-After。403 或驗證挑戰則停止本次工作階段的日本查詢。
+- 已核對[驗收條件](../specs/2026-12-17-japan-product-info/validation.md)。功能尚未實作或驗收，下一步依[計畫](../specs/2026-12-17-japan-product-info/plan.md)核對台灣商品頁的品牌標示。
+
+## 2026-12-17 — 確認日本商品快取
+
+- 使用者確認[日本商品查詢結果快取 5 分鐘](../specs/2026-12-17-japan-product-info/requirements.md#降低官網負擔)，減少重開 popup 時的重複請求。已核對[驗收草案](../specs/2026-12-17-japan-product-info/validation.md)的到期條件，尚未實作。請求間隔、逾時與限流參數待審查。
+
+## 2026-12-17 — Phase 3 需求審查：範圍與品牌
+
+- 修訂[需求](../specs/2026-12-17-japan-product-info/requirements.md)，列出配對、價格與 popup 本次做到的程度及後續工作。台灣商品維持跨品牌讀取，日本查詢目前僅驗證過 HARE 參數。
+- [Roadmap](../specs/roadmap.md) 記下台灣端品牌辨識優化，時程待定。品牌標示的可靠性尚待驗證，快取提案留待後續審查。
+
+## 2026-12-17 — Phase 3 日本商品資訊規格草稿
+
+- Phase 2 已經 PR #2 合併（a6ba132）。使用者確認日本規格庫存納入 MVP，採用商品詳情 API，README 加入非官方與非營利使用聲明。
+- 兩件樣本的前置測試中，DOM 與 API 的 25 組規格一致。API 可省去額外分頁及整頁資源，未量測官網伺服器負載。
+- 已整理[需求](../specs/2026-12-17-japan-product-info/requirements.md)、[實作計畫](../specs/2026-12-17-japan-product-info/plan.md)與[驗收方案](../specs/2026-12-17-japan-product-info/validation.md)。品牌辨識、快取與限流參數、驗收方式待審查。正式 extension 尚未實作或驗收。
+
 ## 2026-12-08 — Phase 2 使用者驗收通過
 
 - 使用者切換至目前的 dev extension 後，確認一般價、特價、部分規格缺貨及全部售完四個商品樣本均能正確讀取，popup 的規格列表可見。Codex 的 production build Chrome 驗證已於本次實作完成。

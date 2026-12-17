@@ -2,7 +2,15 @@
 
 在台灣 andST 商品頁開啟 Chrome Extension，即可查看品名、台灣售價及各顏色與尺寸組合的可購買狀態。HARE 的日本價格與商品連結會在後續階段加入。
 
-Phase 1「Extension 基礎」已完成並合併至本地 `main`。Phase 2 採用現有 TypeScript／React／WXT popup 讀取台灣商品資訊，實作與驗收進度見 [Roadmap](specs/roadmap.md)。
+Phase 2 已合併。Phase 3 的[日本商品資訊規格](./specs/2026-12-17-japan-product-info/requirements.md)已審閱，尚未實作。進度見 [Roadmap](specs/roadmap.md)。
+
+## 使用聲明
+
+本專案是個人學習與非營利比價工具，與 and ST、HARE 及其相關企業沒有合作或隸屬關係。商品資訊來自[台灣 and ST](https://www.dot-st.tw/)與[日本 and ST](https://www.dot-st.com/)。相關商標、圖片及受保護的內容歸各權利人所有。專案程式碼的使用條件不涵蓋第三方內容。
+
+價格、優惠條件及庫存可能隨時變動。查詢結果僅供參考，購買前請核對官網。日本查詢規劃使用官網商品頁自身的資料介面，尚未確認該介面是否授權第三方使用，介面也可能變更或停止提供。
+
+請遵守來源網站的使用規範，包括[日本 and ST 使用條款](https://www.dot-st.com/cp/kiyaku)。請限於手動查詢當前商品，避免頻繁或大量擷取，不繞過存取限制，也請勿將取得的資料用於營利或未經許可的轉載。如有資料或權利疑慮，請透過本專案的 GitHub Issues 聯絡維護者。
 
 ## 文件導覽
 

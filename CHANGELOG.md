@@ -8,6 +8,8 @@
 
 ### Added
 
+- 新增 Phase 3 日本商品資訊的[需求](specs/2026-12-17-japan-product-info/requirements.md)、[實作計畫](specs/2026-12-17-japan-product-info/plan.md)與[驗收方案](specs/2026-12-17-japan-product-info/validation.md)，說明本階段的功能邊界、HARE 查詢條件及降低官網負擔的措施（含 5 分鐘快取、請求間隔、逾時及限流處理）。在 [README](README.md#使用聲明) 加入資料來源與使用聲明。
+
 - 在台灣 andST 商品頁點開 popup 時，顯示品名、台灣售價與各規格的可購買狀態。特價商品同時顯示原價及特價，並擷取兩種商品編號供後續配對。四個商品樣本已通過 Chrome 與使用者驗收。[Phase 2 驗收紀錄](specs/2026-12-04-taiwan-product-info/validation.md)
 - 建立 Phase 2「台灣商品資訊」的 [需求](specs/2026-12-04-taiwan-product-info/requirements.md)、[實作計畫](specs/2026-12-04-taiwan-product-info/plan.md) 與 [驗收方案](specs/2026-12-04-taiwan-product-info/validation.md)。同步 [Mission](specs/mission.md) 與 [Roadmap](specs/roadmap.md)，將台灣商品名稱、售價及各顏色與尺寸組合的可購買狀態納入 MVP。
 - 建立 Chrome Manifest V3 的 TypeScript／React／WXT 專案、靜態「日牌比價」popup、開發／建置／型別檢查 scripts、Vitest 基本配置與 npm lockfile；Phase 1 功能驗收通過，包含 production 的 Chrome 載入、重開、版面、Console 及使用者確認的開發更新。
@@ -20,6 +22,8 @@
 - 建立 [開發日誌](docs/devlog.md)，補記可確認的初期工作、研究與重要決策。
 
 ### Changed
+
+- 更新 [Mission](specs/mission.md)、[Roadmap](specs/roadmap.md) 與[技術決策](specs/tech-stack.md)，將日本顏色、尺寸及庫存納入 MVP，記錄商品詳情 API 選擇。
 
 - 擴充開發工作流程的 [SDD 文件地圖](docs/development-workflow.md#sdd-文件地圖)，以簡化樹狀圖說明文件位置與用途，訂明維護時機，並在 README 加入導覽連結。
 - 訂定 [Git 工作流程](docs/development-workflow.md#git-工作流程)：每個 feature 經 PR 以 Merge commit 合併，Git 操作先提醒時機與建議內容並等待使用者明確指示；同步 AGENTS.md 導引。
