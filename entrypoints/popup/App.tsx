@@ -1,3 +1,5 @@
+import JapanDetails from './JapanDetails';
+import { japanNumber, type JapanResult } from '../../utils/japan-query';
 import { Suspense, use } from 'react';
 import type { TaiwanProductResult } from '../../utils/taiwan-product';
 import type { TaiwanProduct } from '../../utils/taiwan-product-data';
@@ -36,11 +38,25 @@ function ProductDetails({ product }: { product: TaiwanProduct }) {
   );
 }
 
-function ProductInfo({ result }: { result: Promise<TaiwanProductResult> }) {
-  const response = use(result);
+interface PopupProps {
+  product: Promise<TaiwanProductResult>;
+  japan: Promise<JapanResult | null>;
+}
+
+function ProductInfo({ product, japan }: PopupProps) {
+  const response = use(product);
 
   if (response.status === 'ready') {
-    return <ProductDetails product={response.product} />;
+    return (
+      <>
+        <ProductDetails product={response.product} />
+        {japanNumber(response) && (
+          <Suspense fallback={<p role="status">正在查詢日本商品資訊…</p>}>
+            <JapanDetails query={japan} />
+          </Suspense>
+        )}
+      </>
+    );
   }
 
   return (
@@ -52,12 +68,12 @@ function ProductInfo({ result }: { result: Promise<TaiwanProductResult> }) {
   );
 }
 
-export default function App({ product }: { product: Promise<TaiwanProductResult> }) {
+export default function App(props: PopupProps) {
   return (
     <main className="popup" aria-labelledby="popup-title">
       <h1 id="popup-title">日牌比價</h1>
       <Suspense fallback={<p role="status">正在讀取商品資訊…</p>}>
-        <ProductInfo result={product} />
+        <ProductInfo {...props} />
       </Suspense>
     </main>
   );

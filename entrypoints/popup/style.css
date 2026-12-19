@@ -74,3 +74,17 @@ p {
   flex-shrink: 0;
   color: #4b5563;
 }
+
+.japan {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #cbd5e1;
+  overflow-wrap: anywhere;
+}
+
+.japan a {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #1553a5;
+}

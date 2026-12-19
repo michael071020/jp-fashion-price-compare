@@ -1,16 +1,18 @@
 # 日牌比價 — JP Fashion Price Compare
 
-在台灣 andST 商品頁開啟 Chrome Extension，即可查看品名、台灣售價及各顏色與尺寸組合的可購買狀態。HARE 的日本價格與商品連結會在後續階段加入。
+在台灣 andST 商品頁開啟 Chrome Extension，即可查看品名、台灣售價及各顏色與尺寸組合的可購買狀態。若麵包屑第二層明確標示 HARE，且描述中只有一個相異的日本貨號，popup 會查詢日本商品資訊。核對連結供手動確認，尚未判定同款。
 
-Phase 2 已合併。Phase 3 的[日本商品資訊規格](./specs/2026-12-17-japan-product-info/requirements.md)已審閱，尚未實作。進度見 [Roadmap](specs/roadmap.md)。
+Phase 2 已合併。Phase 3「日本商品資訊」已通過驗收。進度見 [Roadmap](specs/roadmap.md)。
 
 ## 使用聲明
 
 本專案是個人學習與非營利比價工具，與 and ST、HARE 及其相關企業沒有合作或隸屬關係。商品資訊來自[台灣 and ST](https://www.dot-st.tw/)與[日本 and ST](https://www.dot-st.com/)。相關商標、圖片及受保護的內容歸各權利人所有。專案程式碼的使用條件不涵蓋第三方內容。
 
-價格、優惠條件及庫存可能隨時變動。查詢結果僅供參考，購買前請核對官網。日本查詢規劃使用官網商品頁自身的資料介面，尚未確認該介面是否授權第三方使用，介面也可能變更或停止提供。
+價格、優惠條件及庫存可能隨時變動。查詢結果僅供參考，購買前請核對官網。日本查詢使用官網商品頁自身的資料介面，尚未確認該介面是否授權第三方使用，介面也可能變更或停止提供。
 
 請遵守來源網站的使用規範，包括[日本 and ST 使用條款](https://www.dot-st.com/cp/kiyaku)。請限於手動查詢當前商品，避免頻繁或大量擷取，不繞過存取限制，也請勿將取得的資料用於營利或未經許可的轉載。如有資料或權利疑慮，請透過本專案的 GitHub Issues 聯絡維護者。
+
+日本查詢只在開啟 popup 時觸發。相同貨號重用 5 分鐘內的結果，庫存以顯示的查詢時間為準。商品資料只留在瀏覽器工作階段，只有 HTTP 429 的暫停期限會跨工作階段保存。詳見[查詢限制](specs/2026-12-17-japan-product-info/requirements.md#降低官網負擔)。
 
 ## 文件導覽
 
@@ -66,7 +68,8 @@ npm run build
 2. 點選 Load unpacked，選擇 repo 內的 **`.output/chrome-mv3`**，不是 repo 根目錄或 dev 目錄。
 3. 打開 [台灣 andST HARE 商品樣本](https://www.dot-st.tw/SalePage/Index/12299916)，從工具列的 Extensions 選單開啟「日牌比價」。確認品名、售價與規格狀態符合當時的網頁。
 4. 如果商品有特價，popup 會同時列出原價與特價。可另開 [特價樣本](https://www.dot-st.tw/SalePage/Index/12220874) 或 [部分規格缺貨樣本](https://www.dot-st.tw/SalePage/Index/12235613)，關閉重開 popup 後核對目前分頁的內容。
-5. 檢查 extension 管理頁的 Errors；右鍵 popup → Inspect，在 Console 確認沒有本功能造成的未處理錯誤。
+5. 開啟 [HARE 11730110](https://www.dot-st.tw/SalePage/Index/11730110)，核對日本區的貨號、售價與庫存，5 分鐘內重開確認查詢時間維持不變。詳見[驗收紀錄](specs/2026-12-17-japan-product-info/validation.md)。
+6. 檢查 extension 管理頁的 Errors；右鍵 popup → Inspect，在 Console 確認沒有本功能造成的未處理錯誤。
 
 商品頁剛開啟時，等網頁顯示售價與規格，再開啟 popup。重建後在 extension 管理頁按 Reload。Production build 可獨立執行，不需要 dev server。
 
@@ -76,13 +79,14 @@ npm run build
 npm test
 ```
 
-Vitest 使用現有 WXT 整合與 Node 環境，核對台灣商品網址、兩種商品編號、價格與規格狀態的資料轉換。
+Vitest 使用自製資料與模擬請求，核對台日商品解析、查詢條件、快取、逾時及限流。
 
 ## 程式與文件
 
 | 路徑 | 用途 |
 | --- | --- |
 | `entrypoints/popup/` | HTML 入口、React 掛載、商品資訊介面與樣式。 |
+| `entrypoints/background.ts`、`utils/japan-*.ts` | 日本查詢、解析、快取、限流與測試。 |
 | `utils/taiwan-product*.ts` | 台灣商品頁讀取、資料轉換與測試。 |
 | `wxt.config.ts` | Chrome Manifest V3、React module 與手動載入開發模式。 |
 | `vitest.config.ts` | WXT／Vitest 測試基礎。 |
@@ -97,5 +101,6 @@ WXT 的開發產物會自動加入 localhost 權限、開發用 background 及 r
 - [Roadmap](specs/roadmap.md)：開發階段與進度。
 - [Phase 1 requirements](specs/2026-10-12-extension-foundation/requirements.md)、[plan](specs/2026-10-12-extension-foundation/plan.md)、[validation](specs/2026-10-12-extension-foundation/validation.md)：本階段規格與驗收紀錄。
 - Phase 2 見 [需求](specs/2026-12-04-taiwan-product-info/requirements.md)、[實作計畫](specs/2026-12-04-taiwan-product-info/plan.md) 與 [驗收紀錄](specs/2026-12-04-taiwan-product-info/validation.md)。
+- Phase 3 見 [需求](specs/2026-12-17-japan-product-info/requirements.md)、[實作計畫](specs/2026-12-17-japan-product-info/plan.md) 與 [驗收紀錄](specs/2026-12-17-japan-product-info/validation.md)。
 
 尚未發布；package／manifest 的 `0.0.1` 是開發用版本值。
