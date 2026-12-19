@@ -1,3 +1,5 @@
+import { browser } from 'wxt/browser';
+import { japanNumber, type JapanResult } from '../../utils/japan-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { readTaiwanProduct } from '../../utils/taiwan-product';
@@ -11,9 +13,19 @@ if (!root) {
 }
 
 const product = readTaiwanProduct();
+const japan = product.then(async (result): Promise<JapanResult | null> => {
+  const id = japanNumber(result);
+  if (!id) return null;
+  try {
+    const reply = await browser.runtime.sendMessage(id);
+    return reply ?? { status: 'failed' };
+  } catch {
+    return { status: 'failed' };
+  }
+});
 
 createRoot(root).render(
   <StrictMode>
-    <App product={product} />
+    <App japan={japan} product={product} />
   </StrictMode>,
 );

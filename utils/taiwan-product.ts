@@ -53,6 +53,9 @@ export async function readTaiwanProduct(): Promise<TaiwanProductResult> {
 
         return {
           name,
+          brands: Array.from(document.querySelectorAll(
+            '.breadcrumb-li:has(> meta[itemprop="position"][content="2"]) > a.breadcrumb-link > span[itemprop="name"]',
+          ), (node) => text(node) ?? ''),
           currentPrice: text(price?.querySelector('.salepage-price') ?? null),
           originalPrice: text(price?.querySelector('.salepage-suggestprice') ?? null),
           taiwanProductNumbers,

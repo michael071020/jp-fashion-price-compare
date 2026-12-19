@@ -1,5 +1,6 @@
 export interface TaiwanProductPageFields {
   name: string;
+  brands?: string[];
   currentPrice: string | null;
   originalPrice: string | null;
   taiwanProductNumbers: string[];
@@ -11,6 +12,7 @@ export type TaiwanProductAvailability = 'available' | 'sold-out' | 'unknown';
 
 export interface TaiwanProduct {
   name: string;
+  isHare: boolean;
   price: { current: number; original: number | null } | null;
   taiwanProductNumber: string | null;
   japanProductNumber: string | null;
@@ -58,6 +60,7 @@ export function parseTaiwanProduct(fields: TaiwanProductPageFields, urlProductNu
 
   return {
     name: fields.name,
+    isHare: fields.brands?.[0] === 'HARE' && fields.brands.every((brand) => brand === 'HARE'),
     price: currentPrice === null ? null : { current: currentPrice, original },
     taiwanProductNumber: taiwanProductNumber === urlProductNumber ? taiwanProductNumber : null,
     japanProductNumber: onlyNumber(japanProductNumbers),
