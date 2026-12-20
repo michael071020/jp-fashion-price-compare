@@ -43,5 +43,5 @@
 ## Context
 
 - 研究以 Chrome 載入後的 DOM 為依據，已觀察到一般價、原價與特價並列、部分規格缺貨及整件售完。已核對的來源與樣本見 [開發日誌](../../docs/devlog.md) 和 [Validation](./validation.md)。
-- [假設] 研究樣本共用的 DOM 結構足以涵蓋 Phase 2 驗收情境。實際 extension 的注入、頁面載入時序與資料擷取結果依 Validation 驗證。
+- 四個商品樣本的 Chrome 驗收結果確認，andST 共用的 DOM 結構可涵蓋 Phase 2 的驗收情境。詳見[驗收紀錄](./validation.md#驗證結果)。
 - Codex 可在已確認的顯示範圍內決定版面、模組位置、內部型別、資料正規化及測試樣本的 HTML 片段。

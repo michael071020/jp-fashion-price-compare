@@ -1,6 +1,6 @@
 # 專案基石
 
-更新日期：2026-10-11。
+更新日期：2026-12-20。
 
 本文件整理已確認的初始目標、MVP 範圍與限制，作為依照 [開發工作流程](./development-workflow.md) 建立 constitution 的輸入與背景。Constitution 建立後，現行目標、技術及規劃以 [mission.md](../specs/mission.md)、[tech-stack.md](../specs/tech-stack.md)、[roadmap.md](../specs/roadmap.md) 為依據。尚未確認的事項需討論或驗證，不可當作既定決策。
 
@@ -24,7 +24,7 @@
     - 台灣與日本皆使用 andST 官網商品頁。
     - 台灣商品頁範例：[HARE 商品](https://www.dot-st.tw/SalePage/Index/11730110)。
     - 日本商品頁範例：[HARE 商品](https://www.dot-st.com/hare/disp/item/660971/)。
-    - 上述連結為使用者提供的樣本，已完成下方小規模唯讀驗證；仍需在實際 extension 與其他 HARE 樣本中驗證。
+    - 上述連結為使用者提供的樣本，已完成下方小規模唯讀驗證。
 - **使用流程與配對結果**：
     - 使用者在台灣商品頁點開 extension 時才觸發查詢；進入商品頁時不自動查詢。
     - 無法確認同商品或找不到對應商品時，顯示「未配對」；MVP 不提供候選商品供使用者挑選。
@@ -77,10 +77,6 @@
 - 提供安裝與開發說明。
 - 樣本數、具體商品、異常情況與檢查步驟在相關 feature 的 `validation.md` 中確定，不在此預先展開。
 
-## 目前狀態
-
-第一版 constitution 已建立。實作進度見 [roadmap.md](../specs/roadmap.md)，工作歷程見 [開發日誌](./devlog.md)，版本交付摘要見 [CHANGELOG.md](../CHANGELOG.md)。Post-MVP 項目保留為後續方向，尚未確認實作順序。
-
 ## 前置驗證觀察（2026-10-07）
 
 本次僅做使用者同意的小規模唯讀檢查，讀取上述台日樣本的 HTML、日本頁面公開引用的程式碼及其使用的 GET 資料；尚未建立或執行 extension。
@@ -91,7 +87,9 @@
 - **browser-only 初步依據**：[Chrome 官方文件](https://developer.chrome.com/docs/extensions/develop/concepts/network-requests) 說明 extension 的 service worker 或 extension 頁面在取得對應 host permissions 後可發送跨來源請求；[content script](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts) 可讀取使用者正在瀏覽的頁面 DOM。這支持先評估 browser-only，但此次 HTTP 讀取成功不等於實際 extension 流程已通過。
 - **限制**：僅驗證一組商品，未驗證其他品牌、原價商品、下架情況、權限流程及網站限制。資料路徑與欄位是當下觀察，並非供第三方使用的穩定 API 承諾。
 
-## 待確認與待驗證
+## 立項時的待確認事項
+
+以下為立項時列出的問題。現行技術決策與進度見 [tech-stack.md](../specs/tech-stack.md) 與 [roadmap.md](../specs/roadmap.md)。
 
 - **跨品牌配對假設**：使用者初步認為 andST 旗下各品牌的對應方式相同；目前尚未驗證，後續再確認其他品牌。
 - **資料取得與配對策略**：以商品貨號配對及頁面動態資料取價已有樣本依據；正式策略、更多樣本與實際 extension 可行性仍待確認。

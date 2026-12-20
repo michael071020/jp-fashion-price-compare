@@ -2,7 +2,7 @@
 
 在台灣 andST 商品頁開啟 Chrome Extension，即可查看品名、台灣售價及各顏色與尺寸組合的可購買狀態。若麵包屑第二層明確標示 HARE，且描述中只有一個相異的日本貨號，popup 會查詢日本商品資訊。核對連結供手動確認，尚未判定同款。
 
-Phase 2 已合併。Phase 3「日本商品資訊」已通過驗收。進度見 [Roadmap](specs/roadmap.md)。
+開發進度見 [Roadmap](specs/roadmap.md)。
 
 ## 使用聲明
 
