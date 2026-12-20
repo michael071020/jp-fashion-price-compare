@@ -24,6 +24,10 @@
 
 ### Changed
 
+- 清理 Phase 1～3 已解決的待確認事項，補上台灣商品頁共用 DOM 的驗證結果與 HARE 品牌辨識規則。[開發日誌](docs/devlog.md#2026-12-20--清理-phase-13-已解決的待確認事項)
+
+- 移除開發工作流程與 README 中重複的階段進度，標明專案基石中的立項紀錄，並在技術文件補上 browser-only 資料取得的驗收結果。[開發日誌](docs/devlog.md#2026-12-20--移除文件中重複的階段進度)
+
 - 更新 [Mission](specs/mission.md)、[Roadmap](specs/roadmap.md) 與[技術決策](specs/tech-stack.md)，將日本顏色、尺寸及庫存納入 MVP，記錄商品詳情 API 選擇。
 
 - 擴充開發工作流程的 [SDD 文件地圖](docs/development-workflow.md#sdd-文件地圖)，以簡化樹狀圖說明文件位置與用途，訂明維護時機，並在 README 加入導覽連結。

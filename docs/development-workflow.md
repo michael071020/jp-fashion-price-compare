@@ -1,6 +1,6 @@
 # 開發工作流程
 
-更新日期：2026-11-27。
+更新日期：2026-12-20。
 狀態：先手動熟悉流程，暫不導入 skill 或套件。
 
 ## 快速操作手冊
@@ -199,11 +199,7 @@
 - 合併前在 PR 的變更中完成 roadmap、devlog 與 changelog 的必要更新。Roadmap 記錄實作與驗收進度；提交與合併歷程以 Git／PR 為準，不為更新「已合併」狀態直接修改 `main`。
 - 功能驗收、commit、push、合併與產品發布是不同狀態；完成前一項不表示後續項目已完成或已授權。
 
-### 首次啟用與限制
-
-- Phase 1 在本規則採用前已於本地 commit 並 fast-forward 合併至 `main`，保留既有歷史；後續 feature 採本節的 PR 與 Merge commit 流程。
-- 本次規則文件的提交方式及首次 GitHub 同步另依使用者指示處理。首次同步可提議初始化遠端 `main`，列明待推送 commits，取得明確指示後才執行；這是初始化安排，不作為日常直接 push `main` 的慣例。
-- 這是文件約定，本次不包含 GitHub 分支保護、CI 或 Git hook 的設定；需要自動化時另行討論。
+這套流程透過文件約定執行。若要透過 GitHub 分支保護、CI 或 Git hook 自動化，另行討論。
 
 流程參考：[GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)、[Merge commit](https://docs.github.com/en/pull-requests/reference/pull-request-merges)、[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)。授權範圍與 SDD 整合方式為本專案已確認的協作決策。
 
@@ -228,13 +224,3 @@
 - VS Code：讀程式、看差異、手動編輯與測試；局部問題可用 IDE Codex。
 - 同一工作目錄的同一功能避免兩個對話同時修改；獨立平行工作使用不同 Git worktree。
 - 新對話先讀相關 constitution、feature 規格與程式碼，並參考最近的 [開發日誌](./devlog.md)，確認現況和本次成果。
-
-## 目前進度與下一步
-
-- 已有 foundation、工作流程與第一版 constitution：[mission.md](../specs/mission.md)、[tech-stack.md](../specs/tech-stack.md)、[roadmap.md](../specs/roadmap.md)。Phase 1 的 [功能規格](../specs/2026-10-12-extension-foundation/requirements.md)、WXT／React 基礎實作、自動檢查與 Chrome 手動及使用者驗收已完成，成果已合併至本地 `main`。
-- 已建立 [開發日誌](./devlog.md) 與 [changelog](../CHANGELOG.md)，記錄已確認的初期工作與重要文件交付；尚未發布版本。
-- 已確認 HARE MVP 範圍、台日 andST 官網資料來源、TypeScript／React／WXT／Vitest 技術組合及七個 Phase 的 roadmap。
-- 已確認 [Git 工作流程](#git-工作流程)：每個 feature 經 PR 以 Merge commit 合併，Git 操作由 Codex 提醒並等待使用者明確指示。
-- 下一步：依使用者指示處理首次 GitHub 同步，再進行 Phase 2「台灣商品資訊」的需求釐清與規格建立。
-- 待確認與待驗證：正式配對與取價策略、實際 extension 的 browser-only 可行性，以及 feature 層級的異常處理與驗收細節。
-- 既有商品樣本屬初步觀察，尚未形成正式配對與取價實作決策；後續進度以 roadmap 為準。
