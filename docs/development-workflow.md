@@ -1,7 +1,6 @@
 # 開發工作流程
 
 更新日期：2026-12-20。
-狀態：先手動熟悉流程，暫不導入 skill 或套件。
 
 ## 快速操作手冊
 
@@ -42,6 +41,7 @@
 ├── README.md                  # 專案入口：這是什麼、如何安裝與執行
 ├── AGENTS.md                  # Agent 指引：協作規則、該讀哪些文件
 ├── CHANGELOG.md               # 交付紀錄：新增或改變了什麼
+├── .agents/skills/docs-maintenance/SKILL.md  # 本專案的文件檢查與整理流程
 │
 ├── docs/                      # 背景與工作方式
 │   ├── project-foundation.md  # 初始想法：為什麼做、原始需求與限制
@@ -79,6 +79,8 @@
 - 課程依據：[constitution prompts](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/main/prompts/Lesson_04_prompts.md)、[feature-spec](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files/blob/main/skills/feature-spec/SKILL.md)。
 
 ## 文件分工與更新
+
+使用者要求整理文件或在 Phase 收尾檢查文件時，可用本專案的 [docs-maintenance](../.agents/skills/docs-maintenance/SKILL.md)。例如「用 `$docs-maintenance` 檢查本次 Phase 已解決的待辦，先列出建議」。確認修改清單後，可在同一對話指定要套用的項次。
 
 | 文件 | 用途與更新時機 |
 | --- | --- |
@@ -152,6 +154,7 @@
 5. **同步變動**：若需求、資料來源、架構或重要技術假設改變，先討論確認，再同步文件與程式。
 6. **驗證與驗收**：依 `validation.md` 測試、手動檢查與審查；記錄結果和限制，修正未通過項目，使用者操作確認。
 7. **收尾**：完成條件通過後，更新 roadmap、開發日誌與 changelog 的 `Unreleased`，依 [Git 工作流程](#git-工作流程) 提交與 PR 合併，再選下一個 feature。
+   - 每個 Phase 驗收通過後、提交前，Codex 主動提醒使用者可以用 [`$docs-maintenance`](../.agents/skills/docs-maintenance/SKILL.md) 檢查本階段相關文件。使用者同意檢查後，先列出已解決的待辦與建議修改項目，再依確認的範圍修改。
 
 ## Git 工作流程
 

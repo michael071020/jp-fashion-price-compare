@@ -8,6 +8,8 @@
 
 ### Added
 
+- 新增本專案的 [docs-maintenance](.agents/skills/docs-maintenance/SKILL.md)，可檢查過時待辦、文件衝突與連結，並依確認的清單整理文件。
+
 - 在台灣 HARE 商品頁開啟 popup，可依貨號查詢日本品名、含稅售價、折扣與各色尺寸的線上庫存。庫存並列官網符號與中文，提供日本商品頁連結供手動核對，尚未判定同款。同貨號共用查詢，成功結果快取 5 分鐘。[Phase 3 驗收紀錄](specs/2026-12-17-japan-product-info/validation.md)
 - 新增 Phase 3 日本商品資訊的[需求](specs/2026-12-17-japan-product-info/requirements.md)、[實作計畫](specs/2026-12-17-japan-product-info/plan.md)與[驗收方案](specs/2026-12-17-japan-product-info/validation.md)，說明本階段的功能邊界、HARE 查詢條件及降低官網負擔的措施（含 5 分鐘快取、請求間隔、逾時及限流處理）。在 [README](README.md#使用聲明) 加入資料來源與使用聲明。
 
@@ -23,6 +25,8 @@
 - 建立 [開發日誌](docs/devlog.md)，補記可確認的初期工作、研究與重要決策。
 
 ### Changed
+
+- 在[開發工作流程的收尾步驟](docs/development-workflow.md#每個-feature-的流程)加入 Phase 驗收通過後、提交前的 `$docs-maintenance` 文件檢查提醒。
 
 - 清理 Phase 1～3 已解決的待確認事項，補上台灣商品頁共用 DOM 的驗證結果與 HARE 品牌辨識規則。[開發日誌](docs/devlog.md#2026-12-20--清理-phase-13-已解決的待確認事項)
 
