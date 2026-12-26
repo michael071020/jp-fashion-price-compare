@@ -4,6 +4,19 @@
 
 本文件於 2026-10-11 建立。標示「補記」的項目依既有文件記載與已確認對話整理，涵蓋可確認的初期成果；未以未確認資訊重建完整歷程。建立時 repo 尚無 commit，未有可引用的 commit／PR，也尚未發布版本。
 
+## 2026-12-26 — Phase 4 商品配對規格審閱通過
+
+- 使用者已確認[需求](../specs/2026-12-23-product-matching/requirements.md)、[實作計畫](../specs/2026-12-23-product-matching/plan.md)與[驗收方案](../specs/2026-12-23-product-matching/validation.md)。已同步 [Roadmap](../specs/roadmap.md)。
+- 日本商品層的 `visible` 能否可靠判斷商品是否公開，仍待驗證。API 完全查無商品的實際回應格式仍未知。
+- 尚未實作或執行功能驗收，待使用者指示後開始實作。
+
+## 2026-12-23 — Phase 4 商品配對規格草案
+
+- 建立[需求](../specs/2026-12-23-product-matching/requirements.md)、[實作計畫](../specs/2026-12-23-product-matching/plan.md)、[驗收方案](../specs/2026-12-23-product-matching/validation.md)，同步目標、技術決策與進度。使用者確認以品牌及貨號配對，保留現有版面，未配對時說明原因。
+- [前置研究](../specs/2026-12-23-product-matching/validation.md#前置研究)發現 581375 的商品頁回傳 404，API 仍有同貨號及規格價格。使用者確認這類金額僅列歷史參考，不列折扣幅度或商品連結。
+- 六件為驗收目標。581375 不找台灣頁，109760 全部售完仍待核對。樣本不足可模擬並記錄限制，不增加不必要的日本站請求。
+- 本次只建立與同步文件，已核對九份文件的本地連結、章節錨點及表格。下一步審閱判定細節及驗收限制，尚未實作或執行功能驗收。
+
 ## 2026-12-20 — 加入 Phase 收尾的文件檢查提醒
 
 - 依使用者確認，在[開發工作流程第 7 步](./development-workflow.md#每個-feature-的流程)加入提醒。每個 Phase 驗收通過後、提交前，Codex 主動提醒可用 `$docs-maintenance` 檢查本階段相關文件。

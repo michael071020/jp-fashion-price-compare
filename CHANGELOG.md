@@ -8,6 +8,8 @@
 
 ### Added
 
+- 新增 Phase 4 商品配對的[需求](specs/2026-12-23-product-matching/requirements.md)、[實作計畫](specs/2026-12-23-product-matching/plan.md)、[驗收方案](specs/2026-12-23-product-matching/validation.md)，同步 [Mission](specs/mission.md)、[技術決策](specs/tech-stack.md)與 [Roadmap](specs/roadmap.md)，記錄同款判定、歷史參考價及驗收請求限制。功能尚未實作。
+
 - 新增本專案的 [docs-maintenance](.agents/skills/docs-maintenance/SKILL.md)，可檢查過時待辦、文件衝突與連結，並依確認的清單整理文件。
 
 - 在台灣 HARE 商品頁開啟 popup，可依貨號查詢日本品名、含稅售價、折扣與各色尺寸的線上庫存。庫存並列官網符號與中文，提供日本商品頁連結供手動核對，尚未判定同款。同貨號共用查詢，成功結果快取 5 分鐘。[Phase 3 驗收紀錄](specs/2026-12-17-japan-product-info/validation.md)

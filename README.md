@@ -102,5 +102,6 @@ WXT 的開發產物會自動加入 localhost 權限、開發用 background 及 r
 - [Phase 1 requirements](specs/2026-10-12-extension-foundation/requirements.md)、[plan](specs/2026-10-12-extension-foundation/plan.md)、[validation](specs/2026-10-12-extension-foundation/validation.md)：本階段規格與驗收紀錄。
 - Phase 2 見 [需求](specs/2026-12-04-taiwan-product-info/requirements.md)、[實作計畫](specs/2026-12-04-taiwan-product-info/plan.md) 與 [驗收紀錄](specs/2026-12-04-taiwan-product-info/validation.md)。
 - Phase 3 見 [需求](specs/2026-12-17-japan-product-info/requirements.md)、[實作計畫](specs/2026-12-17-japan-product-info/plan.md) 與 [驗收紀錄](specs/2026-12-17-japan-product-info/validation.md)。
+- Phase 4 見 [需求](specs/2026-12-23-product-matching/requirements.md)、[實作計畫](specs/2026-12-23-product-matching/plan.md)、[驗收方案](specs/2026-12-23-product-matching/validation.md)。
 
 尚未發布；package／manifest 的 `0.0.1` 是開發用版本值。
