@@ -30,6 +30,8 @@
 
 ### Changed
 
+- 在 [AGENTS.md](AGENTS.md#臨時檔案管理) 加入專案外檔案的告知、任務結束時的盤點與刪除前的確認規則。
+
 - 在[開發工作流程的收尾步驟](docs/development-workflow.md#每個-feature-的流程)加入 Phase 驗收通過後、提交前的 `$docs-maintenance` 文件檢查提醒。
 
 - 清理 Phase 1～3 已解決的待確認事項，補上台灣商品頁共用 DOM 的驗證結果與 HARE 品牌辨識規則。[開發日誌](docs/devlog.md#2026-12-20--清理-phase-13-已解決的待確認事項)
