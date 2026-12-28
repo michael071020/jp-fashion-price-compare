@@ -9,6 +9,12 @@
 - 使用者確認第 9 項結案。離線預覽僅供當次驗收，已刪除專案外的 HTML，日後有需要再產生。
 - 刪除前已核對四種情境的提示與金額，並在[驗收紀錄](../specs/2026-12-23-product-matching/validation.md#離線預覽重現方式)補上模擬輸入與呈現方式。已確認原檔不存在，未變更程式與測試。
 
+## 2026-12-26 — 調整 MVP 階段與介面驗收
+
+- 使用者確認第 8 項調整。Phase 4 已整合配對與查詢結果，MVP 優先完成功能，取消獨立的 popup 查價流程階段。原 Phase 7 改為 Phase 6，負責整體驗收與文件。整體 UI／UX 優化移至 Post-MVP。
+- 已同步 [Mission](../specs/mission.md)、[Roadmap](../specs/roadmap.md#mvp-介面驗收)、[開發流程](development-workflow.md#每個-feature-的流程)及相關規格引用。已核對階段編號與本地連結，未變更程式或既有驗收結果。
+- Phase 5 規劃時將價格顯示與特殊情境納入驗收。第 9 項離線預覽保存方式仍待討論。
+
 ## 2026-12-26 — Phase 4 驗收後文件整理
 
 - 依使用者確認的第 1～7 項，移除舊驗證區連結例外，更新[技術決策](../specs/tech-stack.md#phase-4-商品配對決策2026-12-23)、[驗收樣本](../specs/2026-12-23-product-matching/validation.md#驗收樣本與請求限制)、README 導覽及[忙碌與冷卻條件](../specs/2026-12-23-product-matching/requirements.md#查詢情境與畫面對照表)。

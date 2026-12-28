@@ -40,6 +40,6 @@
 
 - 擴充開發工作流程的 [SDD 文件地圖](docs/development-workflow.md#sdd-文件地圖)，以簡化樹狀圖說明文件位置與用途，訂明維護時機，並在 README 加入導覽連結。
 - 訂定 [Git 工作流程](docs/development-workflow.md#git-工作流程)：每個 feature 經 PR 以 Merge commit 合併，Git 操作先提醒時機與建議內容並等待使用者明確指示；同步 AGENTS.md 導引。
-- 將 [roadmap](specs/roadmap.md) 重寫為七個具體實作 Phase，並同步技術文件的處理時機與工作流程的現況。
+- [Roadmap](specs/roadmap.md) 將 MVP 從七個階段調整為六個。各階段依[共同標準](specs/roadmap.md#mvp-介面驗收)檢查介面，Phase 6 負責整體驗收與文件，popup 整體設計優化移至 Post-MVP。
 - 釐清 foundation 的初始背景角色、constitution 的現行規劃角色及 feature 規格的功能責任；工作歷程與進度由日誌及 roadmap 分別維護。
 - 明定 agent 的開發日誌與 changelog 更新義務，涵蓋重要文件變更；交付成果加入 `Unreleased`，發布時整理版本號與日期。
