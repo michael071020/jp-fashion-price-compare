@@ -36,7 +36,7 @@
 ## Out of Scope
 
 - 台灣商品資訊擷取、日本查詢、配對、價格解析與真實商品價格：依 Phase 2–5 推進。
-- 查詢 loading／成功／未配對／錯誤等完整互動：依 Phase 6 整合。
+- 查詢載入中、成功、未配對及錯誤等完整互動。後續驗收方式見 [Roadmap](../roadmap.md#mvp-介面驗收)。
 - 預先確定資料取得入口、content script／service worker 用途及商品網站權限。
 - Backend、database、匯率、庫存、其他品牌、側邊欄與 Chrome Web Store 發布。
 - 正式視覺設計、自訂品牌圖示、CI 與額外 lint／format 工具。
@@ -51,7 +51,7 @@
 | 技術版本及小型工具細節 | 實作時依相容性決定並記錄；重大替換需使用者確認。 |
 | 使用既有 conda `ai` env | 使用者指定；Node／npm 由 conda 管理，JS 依賴由 npm 安裝在專案內。 |
 | Node.js 24、npm、手動載入開發產物 | Codex 的實作細節；實際版本見 validation。WXT 設定 `webExt.disabled: true`，不自動啟動瀏覽器。 |
-| Popup 靜態內容與簡單版面 | 使用者於 2026-10-12 確認 Q1；完整查價互動留到 Phase 6。 |
+| Popup 靜態內容與簡單版面 | 使用者於 2026-10-12 確認 Q1；當時規劃將完整查價互動留到原 Phase 6。 |
 | 最小開發工具、Vitest 配置及說明文件 | 使用者於 2026-10-12 確認 Q2；CI 與額外 lint／format 工具暫緩。 |
 | Production build、開發流程及 Chrome 手動檢查作為 merge gate | 使用者於 2026-10-12 確認 Q3；包含使用者實際操作，細節見 validation。 |
 

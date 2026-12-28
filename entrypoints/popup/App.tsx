@@ -1,5 +1,5 @@
 import JapanDetails from './JapanDetails';
-import { japanNumber, type JapanResult } from '../../utils/japan-query';
+import type { JapanResult } from '../../utils/japan-query';
 import { Suspense, use } from 'react';
 import type { TaiwanProductResult } from '../../utils/taiwan-product';
 import type { TaiwanProduct } from '../../utils/taiwan-product-data';
@@ -50,11 +50,10 @@ function ProductInfo({ product, japan }: PopupProps) {
     return (
       <>
         <ProductDetails product={response.product} />
-        {japanNumber(response) && (
-          <Suspense fallback={<p role="status">正在查詢日本商品資訊…</p>}>
-            <JapanDetails query={japan} />
-          </Suspense>
-        )}
+        <Suspense fallback={response.product.brand === 'HARE' && response.product.japanProductNumber
+          ? <p role="status">正在查詢日本商品資訊…</p> : null}>
+          <JapanDetails query={japan} />
+        </Suspense>
       </>
     );
   }

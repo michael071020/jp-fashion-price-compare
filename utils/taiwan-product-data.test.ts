@@ -44,10 +44,23 @@ describe('parseTaiwanProduct', () => {
     expect(result.japanProductNumber).toBe('828733');
   });
 
+  it('distinguishes other brands from missing or conflicting breadcrumbs', () => {
+    const brand = (brands: string[]) => parseTaiwanProduct({ ...productPage, brands }, '12299916').brand;
+    expect(brand(['HARE', 'HARE'])).toBe('HARE');
+    expect(brand(['GLOBAL WORK'])).toBe('GLOBAL WORK');
+    for (const brands of [[], [''], ['HARE', 'OTHER']]) expect(brand(brands)).toBeNull();
+  });
+
   it('keeps missing or conflicting identifiers unknown', () => {
     const missing = parseTaiwanProduct({ ...productPage, description: [], taiwanProductNumbers: [] }, '12299916');
     const conflicting = parseTaiwanProduct({ ...productPage, description: ['商品貨號：828733', '商品貨號：123456'] }, '99999999');
 
+    const repeated = parseTaiwanProduct({
+      ...productPage, description: ['商品貨號：001234', '商品貨號: 001234'],
+    }, '12299916');
+    expect(repeated.japanProductNumber).toBe('001234');
+    expect(missing.conflictingJapanNumbers).toBe(false);
+    expect(conflicting.conflictingJapanNumbers).toBe(true);
     expect(missing.japanProductNumber).toBeNull();
     expect(missing.taiwanProductNumber).toBeNull();
     expect(conflicting.japanProductNumber).toBeNull();
