@@ -4,6 +4,33 @@
 
 本文件於 2026-10-11 建立。標示「補記」的項目依既有文件記載與已確認對話整理，涵蓋可確認的初期成果；未以未確認資訊重建完整歷程。建立時 repo 尚無 commit，未有可引用的 commit／PR，也尚未發布版本。
 
+## 2026-12-26 — Phase 4 離線預覽結案
+
+- 使用者確認第 9 項結案。離線預覽僅供當次驗收，已刪除專案外的 HTML，日後有需要再產生。
+- 刪除前已核對四種情境的提示與金額，並在[驗收紀錄](../specs/2026-12-23-product-matching/validation.md#離線預覽重現方式)補上模擬輸入與呈現方式。已確認原檔不存在，未變更程式與測試。
+
+## 2026-12-26 — Phase 4 驗收後文件整理
+
+- 依使用者確認的第 1～7 項，移除舊驗證區連結例外，更新[技術決策](../specs/tech-stack.md#phase-4-商品配對決策2026-12-23)、[驗收樣本](../specs/2026-12-23-product-matching/validation.md#驗收樣本與請求限制)、README 導覽及[忙碌與冷卻條件](../specs/2026-12-23-product-matching/requirements.md#查詢情境與畫面對照表)。
+- 已對照驗收紀錄與查詢程式，檢查文件格式及本地連結。僅更新文件，未重跑程式測試。第 8 項 Phase 6 範圍與第 9 項離線預覽保存方式留待討論。
+
+## 2026-12-26 — Phase 4 商品配對驗收通過
+
+- 使用者確認 660971 的配對、折扣與官網連結，828733 的一般價格及庫存，以及離線預覽中的未配對、歷史價格與查詢失敗畫面均符合預期。
+- 特殊情境採模擬驗收。查無商品的實際 API 格式仍未知，空白回應維持查詢失敗。詳見[驗收紀錄](../specs/2026-12-23-product-matching/validation.md#使用者操作驗收)。
+- 已同步 [Roadmap](../specs/roadmap.md) 與 [Unreleased](../CHANGELOG.md#unreleased)。下一步依流程確認提交範圍，後續進入 Phase 5 價格解析與測試。
+
+## 2026-12-26 — 集中整理 Phase 4 查詢情境
+
+- 依使用者確認，將[查詢情境與畫面對照表](../specs/2026-12-23-product-matching/requirements.md#查詢情境與畫面對照表)放在需求目標之後，標出離線預覽的四種情境，方便對照觸發條件、結果與畫面提示。
+- 已核對 popup 提示、表格與連結。僅整理文件，配對規則不變。仍待使用者操作驗收。
+
+## 2026-12-26 — Phase 4 商品配對實作，待使用者驗收
+
+- 依[已確認需求](../specs/2026-12-23-product-matching/requirements.md)分辨台灣查詢條件、日本商品身分與公開狀態。只有公開同款提供連結。不可見商品核對成功後只保留可靠的歷史金額，避免把規格價格當成現價。
+- 型別、41 項 Vitest 與 production build 通過。Chrome 核對 3 組 HARE 台日商品與 1 件 GLOBAL WORK。109760 僅核對日本端，581375 沿用研究樣本模擬。庫存抽查、請求數與未驗證限制見[驗收紀錄](../specs/2026-12-23-product-matching/validation.md#2026-12-26-驗收紀錄)。
+- 下一步為使用者操作確認。待驗收通過後再依[實作計畫](../specs/2026-12-23-product-matching/plan.md)更新 Roadmap、Unreleased 與收尾紀錄。
+
 ## 2026-12-26 — Phase 4 商品配對規格審閱通過
 
 - 使用者已確認[需求](../specs/2026-12-23-product-matching/requirements.md)、[實作計畫](../specs/2026-12-23-product-matching/plan.md)與[驗收方案](../specs/2026-12-23-product-matching/validation.md)。已同步 [Roadmap](../specs/roadmap.md)。

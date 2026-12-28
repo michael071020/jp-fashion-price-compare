@@ -30,16 +30,56 @@ function common<T>(values: T[]) {
   return new Set(values).size === 1 ? values[0] ?? null : null;
 }
 
-export function parseJapanProduct(data: unknown, id: string) {
+export type JapanPrices = { original: number | null; current: number | null };
+
+type JapanProduct = JapanPrices & {
+  id: string;
+  name: string | null;
+  discount: string | null;
+  checkPrice: boolean;
+  variants: { color: string | null; size: string | null; stock: string }[];
+};
+
+export type JapanMatch =
+  | { status: 'matched'; product: JapanProduct }
+  | { status: 'unmatched'; reason: 'multiple' | 'ambiguous-number' | 'number-mismatch'
+      | 'brand-mismatch' | 'unknown-japan-brand' | 'not-found' }
+  | { status: 'unmatched'; reason: 'invisible'; history?: JapanPrices }
+  | { status: 'failed'; reason: 'format' };
+
+export function parseJapanProduct(data: unknown, id: string): JapanMatch {
+  const invalid = { status: 'failed', reason: 'format' } as const;
   if (!/^\d+$/.test(id) || !record(data) || (data.result !== 'true' && data.result !== true)
-    || !record(data.resultDtl)) return null;
+    || !record(data.resultDtl)) return invalid;
   const items = data.resultDtl.item;
-  if (!Array.isArray(items) || items.length !== 1 || !record(items[0]) || items[0].itemCd !== id) return null;
-  const item = items[0];
+  // An empty array has no verified "not found" meaning yet.
+  if (!Array.isArray(items) || !items.length || !items.every(record)) return invalid;
+  if (items.length > 1) return { status: 'unmatched', reason: 'multiple' };
+  const item = items[0]!;
+  if (!label(item.itemCd)) return { status: 'unmatched', reason: 'ambiguous-number' };
+  if (item.itemCd !== id) return { status: 'unmatched', reason: 'number-mismatch' };
+
   const rows: unknown[] = Array.isArray(item.goodsBeanList) ? item.goodsBeanList : [];
   const goods = rows.filter(record);
+  const brand = label(item.brandNm);
+  const brands = goods.map(g => label(g.brandNm));
+  if ([brand, ...brands].some(name => name && name !== 'HARE')) {
+    return { status: 'unmatched', reason: 'brand-mismatch' };
+  }
+  const invisible = item.visible === false || item.visible === 'false';
+  if (!invisible && item.visible !== true && item.visible !== 'true') return invalid;
+  if (!brand && !(invisible && brands.includes('HARE'))) {
+    return { status: 'unmatched', reason: 'unknown-japan-brand' };
+  }
+
   const original = common(goods.map(g => yen(g.firstPriceInTax)));
   const current = common(goods.map(g => yen(g.realPriceWoSecretSale)));
+  if (invisible) {
+    const hidden = { status: 'unmatched', reason: 'invisible' } as const;
+    if (rows.length !== goods.length || (!original && !current)) return hidden;
+    return { ...hidden, history: { original, current } };
+  }
+
   const rates = goods.map(g => percent(g.discRtFromFirstPrStringWoSecretSale));
   const discount = original && current && current < original ? common(rates) : null;
   const checkPrice = !original || !current || (original !== current && !discount)
@@ -47,9 +87,10 @@ export function parseJapanProduct(data: unknown, id: string) {
     || [data.isSecretSale, data.isDiscountSecretSale].some(flag => flag === true || flag === 'true');
 
   return {
-    id, name: label(item.itemNm), original, current, discount, checkPrice,
-    variants: goods.map(g => ({ color: label(g.colorNm), size: label(g.sizeNm), stock: stock(g) })),
+    status: 'matched',
+    product: {
+      id, name: label(item.itemNm), original, current, discount, checkPrice,
+      variants: goods.map(g => ({ color: label(g.colorNm), size: label(g.sizeNm), stock: stock(g) })),
+    },
   };
 }
-
-export type JapanProduct = NonNullable<ReturnType<typeof parseJapanProduct>>;

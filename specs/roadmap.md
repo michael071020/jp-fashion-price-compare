@@ -1,6 +1,6 @@
 # Roadmap
 
-每個 Phase 交付一項可單獨實作、審查與驗證的具體成果，依序推進。Phase 1 已完成並合併至本地 `main`。Phase 2 已通過驗收並經 PR #2 合併。Phase 3 已於 2026-12-19 通過驗收。Phase 4 規格已於 2026-12-26 確認，尚未實作。Phase 5–7 尚未開始。
+每個 Phase 交付一項可單獨實作、審查與驗證的具體成果，依序推進。Phase 1 已完成並合併至本地 `main`。Phase 2 已通過驗收並經 PR #2 合併。Phase 3 已於 2026-12-19 通過驗收。Phase 4 已於 2026-12-26 通過驗收。Phase 5–7 尚未開始。
 
 ---
 
@@ -29,8 +29,8 @@
 
 - 依品牌及日本貨號判定同款。公開商品配對成功時直接顯示日本資訊與正式連結，售完仍可配對。
 - 未配對時說明原因。不可見商品若仍能核對身分與價格，只列歷史參考金額。查詢失敗或受限另行提示。
-- 沿用 popup 版面，以 Vitest、Chrome 及使用者操作驗收。特殊樣本不足可模擬並註明限制，不為湊數大量查詢。
-- [需求](./2026-12-23-product-matching/requirements.md)、[實作計畫](./2026-12-23-product-matching/plan.md)、[驗收方案](./2026-12-23-product-matching/validation.md)。
+- 41 項 Vitest 測試通過。Chrome 核對 3 組 HARE 台日配對與 1 件其他品牌商品。使用者確認兩件 HARE 商品及離線預覽的特殊情境。
+- [需求](./2026-12-23-product-matching/requirements.md)、[實作計畫](./2026-12-23-product-matching/plan.md)、[驗收紀錄](./2026-12-23-product-matching/validation.md)。
 
 ## Phase 5 — 價格解析與測試
 

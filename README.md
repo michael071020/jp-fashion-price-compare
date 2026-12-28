@@ -1,6 +1,6 @@
 # 日牌比價 — JP Fashion Price Compare
 
-在台灣 andST 商品頁開啟 Chrome Extension，即可查看品名、台灣售價及各顏色與尺寸組合的可購買狀態。若麵包屑第二層明確標示 HARE，且描述中只有一個相異的日本貨號，popup 會查詢日本商品資訊。核對連結供手動確認，尚未判定同款。
+在台灣 andST 商品頁開啟 Chrome Extension，即可查看品名、台灣售價及各顏色與尺寸組合的可購買狀態。若麵包屑第二層明確標示 HARE，且描述中只有一個相異的日本貨號，popup 會查詢日本商品資訊。日本品牌與貨號相符且商品公開時，顯示日本資訊及「前往日本官網」連結。未配對時說明原因。已不可見的同款商品只列可確認的歷史參考價。查詢失敗時保留台灣資訊。
 
 開發進度見 [Roadmap](specs/roadmap.md)。
 
@@ -68,7 +68,7 @@ npm run build
 2. 點選 Load unpacked，選擇 repo 內的 **`.output/chrome-mv3`**，不是 repo 根目錄或 dev 目錄。
 3. 打開 [台灣 andST HARE 商品樣本](https://www.dot-st.tw/SalePage/Index/12299916)，從工具列的 Extensions 選單開啟「日牌比價」。確認品名、售價與規格狀態符合當時的網頁。
 4. 如果商品有特價，popup 會同時列出原價與特價。可另開 [特價樣本](https://www.dot-st.tw/SalePage/Index/12220874) 或 [部分規格缺貨樣本](https://www.dot-st.tw/SalePage/Index/12235613)，關閉重開 popup 後核對目前分頁的內容。
-5. 開啟 [HARE 11730110](https://www.dot-st.tw/SalePage/Index/11730110)，核對日本區的貨號、售價與庫存，5 分鐘內重開確認查詢時間維持不變。詳見[驗收紀錄](specs/2026-12-17-japan-product-info/validation.md)。
+5. 開啟 [HARE 11730110](https://www.dot-st.tw/SalePage/Index/11730110)，核對日本區的貨號、售價與庫存，5 分鐘內重開確認查詢時間維持不變，再點「前往日本官網」核對同款。詳見[驗收紀錄](specs/2026-12-23-product-matching/validation.md)。
 6. 檢查 extension 管理頁的 Errors；右鍵 popup → Inspect，在 Console 確認沒有本功能造成的未處理錯誤。
 
 商品頁剛開啟時，等網頁顯示售價與規格，再開啟 popup。重建後在 extension 管理頁按 Reload。Production build 可獨立執行，不需要 dev server。
@@ -102,6 +102,6 @@ WXT 的開發產物會自動加入 localhost 權限、開發用 background 及 r
 - [Phase 1 requirements](specs/2026-10-12-extension-foundation/requirements.md)、[plan](specs/2026-10-12-extension-foundation/plan.md)、[validation](specs/2026-10-12-extension-foundation/validation.md)：本階段規格與驗收紀錄。
 - Phase 2 見 [需求](specs/2026-12-04-taiwan-product-info/requirements.md)、[實作計畫](specs/2026-12-04-taiwan-product-info/plan.md) 與 [驗收紀錄](specs/2026-12-04-taiwan-product-info/validation.md)。
 - Phase 3 見 [需求](specs/2026-12-17-japan-product-info/requirements.md)、[實作計畫](specs/2026-12-17-japan-product-info/plan.md) 與 [驗收紀錄](specs/2026-12-17-japan-product-info/validation.md)。
-- Phase 4 見 [需求](specs/2026-12-23-product-matching/requirements.md)、[實作計畫](specs/2026-12-23-product-matching/plan.md)、[驗收方案](specs/2026-12-23-product-matching/validation.md)。
+- Phase 4 見 [需求](specs/2026-12-23-product-matching/requirements.md)、[實作計畫](specs/2026-12-23-product-matching/plan.md) 與 [驗收紀錄](specs/2026-12-23-product-matching/validation.md)。
 
 尚未發布；package／manifest 的 `0.0.1` 是開發用版本值。

@@ -12,10 +12,11 @@ export type TaiwanProductAvailability = 'available' | 'sold-out' | 'unknown';
 
 export interface TaiwanProduct {
   name: string;
-  isHare: boolean;
+  brand: string | null;
   price: { current: number; original: number | null } | null;
   taiwanProductNumber: string | null;
   japanProductNumber: string | null;
+  conflictingJapanNumbers: boolean;
   variants: { label: string; availability: TaiwanProductAvailability }[];
 }
 
@@ -35,7 +36,7 @@ function parsePrice(text: string | null): number | null {
   return Number.isSafeInteger(price) ? price : null;
 }
 
-function onlyNumber(values: string[]): string | null {
+function uniqueValue(values: string[]): string | null {
   const unique = new Set(values);
   return unique.size === 1 ? values[0] ?? null : null;
 }
@@ -53,17 +54,19 @@ export function parseTaiwanProduct(fields: TaiwanProductPageFields, urlProductNu
   const original = currentPrice !== null && suggestedPrice !== null && suggestedPrice > currentPrice
     ? suggestedPrice
     : null;
-  const taiwanProductNumber = onlyNumber(fields.taiwanProductNumbers.map((number) => number.trim()));
+  const taiwanProductNumber = uniqueValue(fields.taiwanProductNumbers.map((number) => number.trim()));
   const japanProductNumbers = fields.description.flatMap((line) =>
     Array.from(line.matchAll(/(?:^|\s)商品貨號\s*[:：]\s*(\d+)(?=\s|$)/gu), (match) => match[1] ?? ''),
   ).filter(Boolean);
+  const japanProductNumber = uniqueValue(japanProductNumbers);
 
   return {
     name: fields.name,
-    isHare: fields.brands?.[0] === 'HARE' && fields.brands.every((brand) => brand === 'HARE'),
+    brand: uniqueValue(fields.brands ?? []) || null,
     price: currentPrice === null ? null : { current: currentPrice, original },
     taiwanProductNumber: taiwanProductNumber === urlProductNumber ? taiwanProductNumber : null,
-    japanProductNumber: onlyNumber(japanProductNumbers),
+    japanProductNumber,
+    conflictingJapanNumbers: japanProductNumbers.length > 0 && japanProductNumber === null,
     variants: fields.variants.map((variant) => ({
       label: variant.label,
       availability: availability(variant.soldOut),
