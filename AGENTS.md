@@ -6,13 +6,16 @@
 | --- | --- |
 | 了解初始需求與背景 | 參考 [project-foundation.md](docs/project-foundation.md)。 |
 | 確認現行目標、技術與開發進度 | 參考 [mission.md](specs/mission.md)、[tech-stack.md](specs/tech-stack.md)、[roadmap.md](specs/roadmap.md)。 |
-| 進行專案規劃或功能開發 | 遵循 [開發工作流程](docs/development-workflow.md)，讀取本次工作相關的規格與程式碼。 |
+| 進行專案規劃 | 遵循[開發工作流程](docs/development-workflow.md)，讀取本次工作相關的規格與程式碼。 |
+| 進行功能開發、修正或改善 | 先依[工作分類](docs/development-workflow.md#工作分類)判斷 Feature、Patch 或 Minor Fix，再遵循對應流程。 |
 | 研究、建立文件或變更重要決策 | 遵循 [分工與決策](docs/development-workflow.md#分工與決策) 與 [研究與其他輔助文件](docs/development-workflow.md#研究與其他輔助文件)。 |
 | 開新對話或平行工作 | 參考 [Codex 對話與工作目錄](docs/development-workflow.md#codex-對話與工作目錄)。 |
-| 功能規格建立後進行實作與驗收 | 以該功能的 `requirements.md`、`plan.md`、`validation.md` 作為依據。 |
+| 進行實作與驗收 | Feature 依三份功能規格，Patch 依[單一修正文件](docs/development-workflow.md#patch-文件規範)，Minor Fix 依既有需求及確認的預期行為。 |
 
 ## 討論與執行
 
+- 開始開發或修正前，簡述建議的工作分類與理由。分類不明、影響範圍擴大或與既有 Phase 重疊時，先與使用者確認。
+- 已確認的需求與決策直接沿用，避免因建立規格文件或切換開發階段而重複討論。
 - 使用者要求討論、說明或呈現草稿時，只提供內容；收到執行指示後才修改文件或程式。
 - 修改範圍不明時，先釐清是新增、修改或替換內容。
 - 規劃或執行 Git 操作時，先遵循 [Git 工作流程](docs/development-workflow.md#git-工作流程)：提醒適當時機、範圍與建議內容，取得使用者對該操作的明確指示後才執行；各項授權分開。

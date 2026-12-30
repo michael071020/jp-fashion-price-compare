@@ -30,6 +30,8 @@
 
 ### Changed
 
+- [開發工作流程](docs/development-workflow.md#工作分類)採用 Feature、Patch、Minor Fix 三層分類，依修改範圍調整規格文件及驗收方式。
+
 - 在 [AGENTS.md](AGENTS.md#臨時檔案管理) 加入專案外檔案的告知、任務結束時的盤點與刪除前的確認規則。
 
 - 在[開發工作流程的收尾步驟](docs/development-workflow.md#每個-feature-的流程)加入 Phase 驗收通過後、提交前的 `$docs-maintenance` 文件檢查提醒。
